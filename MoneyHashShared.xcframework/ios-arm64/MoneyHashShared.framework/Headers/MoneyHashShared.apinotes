@@ -2418,6 +2418,10 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "getRedirectStrategy()"
     ResultType: "MHSRenderStrategy * _Nonnull"
+  - Selector: "shouldKeepEmbedOpen"
+    MethodKind: "Instance"
+    SwiftName: "shouldKeepEmbedOpen()"
+    ResultType: "BOOL"
   - Selector: "getInstallmentPlans"
     MethodKind: "Instance"
     SwiftName: "getInstallmentPlans()"
@@ -3040,6 +3044,10 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "iframeUrl"
     Type: "NSString * _Nullable"
+  - Name: "isFinalRedirect"
+    PropertyKind: "Instance"
+    SwiftName: "isFinalRedirect"
+    Type: "MHSBoolean * _Nullable"
   - Name: "nativePaymentData"
     PropertyKind: "Instance"
     SwiftName: "nativePaymentData"
@@ -3093,9 +3101,9 @@ Classes:
     SwiftName: "uuid"
     Type: "NSString * _Nullable"
   Methods:
-  - Selector: "initWithTransaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:"
+  - Selector: "initWithTransaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:"
     MethodKind: "Instance"
-    SwiftName: "init(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:)"
+    SwiftName: "init(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:)"
     Parameters:
     - Position: 0
       Type: "MHSTransaction * _Nullable"
@@ -3133,9 +3141,11 @@ Classes:
       Type: "MHSProviderRelatedFields * _Nullable"
     - Position: 17
       Type: "MHSPlanMetadata * _Nullable"
-  - Selector: "doCopyTransaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:"
+    - Position: 18
+      Type: "MHSBoolean * _Nullable"
+  - Selector: "doCopyTransaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:)"
+    SwiftName: "doCopy(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:)"
     ResultType: "MHSIntentActionData * _Nonnull"
     Parameters:
     - Position: 0
@@ -3174,6 +3184,8 @@ Classes:
       Type: "MHSProviderRelatedFields * _Nullable"
     - Position: 17
       Type: "MHSPlanMetadata * _Nullable"
+    - Position: 18
+      Type: "MHSBoolean * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -8727,6 +8739,10 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "isCardHolderNameRequired"
     Type: "BOOL"
+  - Name: "isCvvRequired"
+    PropertyKind: "Instance"
+    SwiftName: "isCvvRequired"
+    Type: "BOOL"
   Methods:
   - Selector: "initWithIsCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:"
     MethodKind: "Instance"
@@ -8738,9 +8754,21 @@ Classes:
       Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
     - Position: 2
       Type: "BOOL"
-  - Selector: "doCopyIsCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:"
+  - Selector: "initWithIsCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:)"
+    SwiftName: "init(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:)"
+    Parameters:
+    - Position: 0
+      Type: "BOOL"
+    - Position: 1
+      Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
+    - Position: 2
+      Type: "BOOL"
+    - Position: 3
+      Type: "BOOL"
+  - Selector: "doCopyIsCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:)"
     ResultType: "MHSCardFormConfiguration * _Nonnull"
     Parameters:
     - Position: 0
@@ -8748,6 +8776,8 @@ Classes:
     - Position: 1
       Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
     - Position: 2
+      Type: "BOOL"
+    - Position: 3
       Type: "BOOL"
   - Selector: "isEqual:"
     MethodKind: "Instance"
@@ -9050,9 +9080,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 7
       Type: "void (^ _Nonnull)(MHSPaymentIntentData * _Nullable, NSError * _Nullable)"
-  - Selector: "submitPaymentReceiptPaymentIntentId:receipt:receiptBillingData:completionHandler:"
+  - Selector: "submitPaymentReceiptPaymentIntentId:receipt:receiptBillingData:methodId:completionHandler:"
     MethodKind: "Instance"
-    SwiftName: "__submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:completionHandler:)"
+    SwiftName: "__submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:methodId:completionHandler:)"
     SwiftPrivate: true
     ResultType: "void"
     Parameters:
@@ -9063,6 +9093,8 @@ Classes:
     - Position: 2
       Type: "NSDictionary<NSString *, NSString *> * _Nullable"
     - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
       Type: "void (^ _Nonnull)(MHSPaymentInformation * _Nullable, NSError * _Nullable)"
   - Selector: "tokenizeReceiptReceipt:methodId:cardTokenIntentId:completionHandler:"
     MethodKind: "Instance"
@@ -9596,10 +9628,14 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "merchantName"
     Type: "NSString * _Nullable"
+  - Name: "methodID"
+    PropertyKind: "Instance"
+    SwiftName: "methodID"
+    Type: "NSString * _Nullable"
   Methods:
-  - Selector: "initWithCountryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:"
+  - Selector: "initWithCountryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:"
     MethodKind: "Instance"
-    SwiftName: "init(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:)"
+    SwiftName: "init(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:)"
     Parameters:
     - Position: 0
       Type: "NSString * _Nullable"
@@ -9619,9 +9655,11 @@ Classes:
       Type: "NSArray<NSString *> * _Nullable"
     - Position: 8
       Type: "NSArray<NSString *> * _Nullable"
-  - Selector: "doCopyCountryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:"
+    - Position: 9
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyCountryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:)"
+    SwiftName: "doCopy(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:)"
     ResultType: "MHSNativePayDataGooglePay * _Nonnull"
     Parameters:
     - Position: 0
@@ -9642,6 +9680,8 @@ Classes:
       Type: "NSArray<NSString *> * _Nullable"
     - Position: 8
       Type: "NSArray<NSString *> * _Nullable"
+    - Position: 9
+      Type: "NSString * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -9691,14 +9731,18 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "merchantName"
     Type: "NSString * _Nullable"
+  - Name: "methodID"
+    PropertyKind: "Instance"
+    SwiftName: "methodID"
+    Type: "NSString * _Nullable"
   - Name: "serviceId"
     PropertyKind: "Instance"
     SwiftName: "serviceId"
     Type: "NSString * _Nullable"
   Methods:
-  - Selector: "initWithServiceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:"
+  - Selector: "initWithServiceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:"
     MethodKind: "Instance"
-    SwiftName: "init(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:)"
+    SwiftName: "init(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:)"
     Parameters:
     - Position: 0
       Type: "NSString * _Nullable"
@@ -9714,9 +9758,11 @@ Classes:
       Type: "MHSDouble * _Nullable"
     - Position: 6
       Type: "NSArray<NSString *> * _Nullable"
-  - Selector: "doCopyServiceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:"
+    - Position: 7
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyServiceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:)"
+    SwiftName: "doCopy(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:)"
     ResultType: "MHSNativePayDataSamsungPay * _Nonnull"
     Parameters:
     - Position: 0
@@ -9733,6 +9779,8 @@ Classes:
       Type: "MHSDouble * _Nullable"
     - Position: 6
       Type: "NSArray<NSString *> * _Nullable"
+    - Position: 7
+      Type: "NSString * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -10690,6 +10738,14 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "first6Digits"
     Type: "NSString * _Nonnull"
+  - Name: "first8Digits"
+    PropertyKind: "Instance"
+    SwiftName: "first8Digits"
+    Type: "NSString * _Nullable"
+  - Name: "last4Digits"
+    PropertyKind: "Instance"
+    SwiftName: "last4Digits"
+    Type: "NSString * _Nullable"
   Methods:
   - Selector: "initWithBrand:first6Digits:brandIconUrl:"
     MethodKind: "Instance"
@@ -10701,9 +10757,23 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "NSString * _Nonnull"
-  - Selector: "doCopyBrand:first6Digits:brandIconUrl:"
+  - Selector: "initWithBrand:first6Digits:brandIconUrl:first8Digits:last4Digits:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(brand:first6Digits:brandIconUrl:)"
+    SwiftName: "init(brand:first6Digits:brandIconUrl:first8Digits:last4Digits:)"
+    Parameters:
+    - Position: 0
+      Type: "MHSBrand * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyBrand:first6Digits:brandIconUrl:first8Digits:last4Digits:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(brand:first6Digits:brandIconUrl:first8Digits:last4Digits:)"
     ResultType: "MHSCardBrand * _Nonnull"
     Parameters:
     - Position: 0
@@ -10712,6 +10782,10 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
+      Type: "NSString * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -13800,6 +13874,10 @@ Classes:
 - Name: "MHSSubmitReceiptRequest"
   SwiftName: "SubmitReceiptRequest"
   Properties:
+  - Name: "methodId"
+    PropertyKind: "Instance"
+    SwiftName: "methodId"
+    Type: "NSString * _Nullable"
   - Name: "receipt"
     PropertyKind: "Instance"
     SwiftName: "receipt"
@@ -13809,23 +13887,27 @@ Classes:
     SwiftName: "receiptBillingData"
     Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
   Methods:
-  - Selector: "initWithReceipt:receiptBillingData:"
+  - Selector: "initWithReceipt:receiptBillingData:methodId:"
     MethodKind: "Instance"
-    SwiftName: "init(receipt:receiptBillingData:)"
+    SwiftName: "init(receipt:receiptBillingData:methodId:)"
     Parameters:
     - Position: 0
       Type: "NSString * _Nonnull"
     - Position: 1
       Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
-  - Selector: "doCopyReceipt:receiptBillingData:"
+    - Position: 2
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyReceipt:receiptBillingData:methodId:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(receipt:receiptBillingData:)"
+    SwiftName: "doCopy(receipt:receiptBillingData:methodId:)"
     ResultType: "MHSSubmitReceiptRequest * _Nonnull"
     Parameters:
     - Position: 0
       Type: "NSString * _Nonnull"
     - Position: 1
       Type: "NSDictionary<NSString *, NSString *> * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -18547,9 +18629,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 9
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__39__submitReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:"
+  - Selector: "Skie_Suspend__39__submitReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__39__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__39__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18562,6 +18644,8 @@ Classes:
     - Position: 3
       Type: "NSDictionary<NSString *, NSString *> * _Nullable"
     - Position: 4
+      Type: "NSString * _Nullable"
+    - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
   - Selector: "Skie_Suspend__40__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
     MethodKind: "Class"
@@ -19017,9 +19101,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 8
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__70__submitPaymentReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:"
+  - Selector: "Skie_Suspend__70__submitPaymentReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__70__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__70__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19032,6 +19116,8 @@ Classes:
     - Position: 3
       Type: "NSDictionary<NSString *, NSString *> * _Nullable"
     - Position: 4
+      Type: "NSString * _Nullable"
+    - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
   - Selector: "Skie_Suspend__71__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
     MethodKind: "Class"
@@ -20173,9 +20259,9 @@ Protocols:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 8
       Type: "void (^ _Nonnull)(MHSPaymentIntentData * _Nullable, NSError * _Nullable)"
-  - Selector: "submitReceiptPaymentIntentId:receipt:receiptBillingData:completionHandler:"
+  - Selector: "submitReceiptPaymentIntentId:receipt:receiptBillingData:methodId:completionHandler:"
     MethodKind: "Instance"
-    SwiftName: "__submitReceipt(paymentIntentId:receipt:receiptBillingData:completionHandler:)"
+    SwiftName: "__submitReceipt(paymentIntentId:receipt:receiptBillingData:methodId:completionHandler:)"
     SwiftPrivate: true
     ResultType: "void"
     Parameters:
@@ -20186,6 +20272,8 @@ Protocols:
     - Position: 2
       Type: "NSDictionary<NSString *, NSString *> * _Nullable"
     - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
       Type: "void (^ _Nonnull)(MHSPaymentInformation * _Nullable, NSError * _Nullable)"
   - Selector: "tokenizeReceiptReceipt:methodId:cardTokenIntentId:completionHandler:"
     MethodKind: "Instance"

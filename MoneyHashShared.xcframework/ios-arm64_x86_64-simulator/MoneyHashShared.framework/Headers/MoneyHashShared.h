@@ -2728,6 +2728,7 @@ __attribute__((swift_name("IntentActionData")))
 @property (readonly) MHSFormFields * _Nullable formFields __attribute__((swift_name("formFields")));
 @property (readonly) NSString * _Nullable formTitle __attribute__((swift_name("formTitle")));
 @property (readonly) NSString * _Nullable iframeUrl __attribute__((swift_name("iframeUrl")));
+@property (readonly) MHSBoolean * _Nullable isFinalRedirect __attribute__((swift_name("isFinalRedirect")));
 @property (readonly) MHSNativePaymentData * _Nullable nativePaymentData __attribute__((swift_name("nativePaymentData")));
 @property (readonly) NSArray<MHSIntentMethodItem *> * _Nullable paymentMethods __attribute__((swift_name("paymentMethods")));
 @property (readonly) MHSPlanMetadata * _Nullable planMetadata __attribute__((swift_name("planMetadata")));
@@ -2741,8 +2742,8 @@ __attribute__((swift_name("IntentActionData")))
 @property (readonly) MHSBoolean * _Nullable retry __attribute__((swift_name("retry")));
 @property (readonly) MHSTransaction * _Nullable transaction __attribute__((swift_name("transaction")));
 @property (readonly) NSString * _Nullable uuid __attribute__((swift_name("uuid")));
-- (instancetype)initWithTransaction:(MHSTransaction * _Nullable)transaction redirect:(MHSRedirect * _Nullable)redirect nativePaymentData:(MHSNativePaymentData * _Nullable)nativePaymentData formFields:(MHSFormFields * _Nullable)formFields formTitle:(NSString * _Nullable)formTitle retry:(MHSBoolean * _Nullable)retry iframeUrl:(NSString * _Nullable)iframeUrl uuid:(NSString * _Nullable)uuid providerId:(NSString * _Nullable)providerId providerExtraData:(MHSProviderExtraData * _Nullable)providerExtraData providerApiName:(NSString * _Nullable)providerApiName providerName:(NSString * _Nullable)providerName cardTokenID:(NSString * _Nullable)cardTokenID cardTokenData:(MHSCardTokenData * _Nullable)cardTokenData paymentMethods:(NSArray<MHSIntentMethodItem *> * _Nullable)paymentMethods plans:(NSArray<MHSPlan *> * _Nullable)plans providerRelatedFields:(MHSProviderRelatedFields * _Nullable)providerRelatedFields planMetadata:(MHSPlanMetadata * _Nullable)planMetadata __attribute__((swift_name("init(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:)"))) __attribute__((objc_designated_initializer));
-- (MHSIntentActionData *)doCopyTransaction:(MHSTransaction * _Nullable)transaction redirect:(MHSRedirect * _Nullable)redirect nativePaymentData:(MHSNativePaymentData * _Nullable)nativePaymentData formFields:(MHSFormFields * _Nullable)formFields formTitle:(NSString * _Nullable)formTitle retry:(MHSBoolean * _Nullable)retry iframeUrl:(NSString * _Nullable)iframeUrl uuid:(NSString * _Nullable)uuid providerId:(NSString * _Nullable)providerId providerExtraData:(MHSProviderExtraData * _Nullable)providerExtraData providerApiName:(NSString * _Nullable)providerApiName providerName:(NSString * _Nullable)providerName cardTokenID:(NSString * _Nullable)cardTokenID cardTokenData:(MHSCardTokenData * _Nullable)cardTokenData paymentMethods:(NSArray<MHSIntentMethodItem *> * _Nullable)paymentMethods plans:(NSArray<MHSPlan *> * _Nullable)plans providerRelatedFields:(MHSProviderRelatedFields * _Nullable)providerRelatedFields planMetadata:(MHSPlanMetadata * _Nullable)planMetadata __attribute__((swift_name("doCopy(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:)")));
+- (instancetype)initWithTransaction:(MHSTransaction * _Nullable)transaction redirect:(MHSRedirect * _Nullable)redirect nativePaymentData:(MHSNativePaymentData * _Nullable)nativePaymentData formFields:(MHSFormFields * _Nullable)formFields formTitle:(NSString * _Nullable)formTitle retry:(MHSBoolean * _Nullable)retry iframeUrl:(NSString * _Nullable)iframeUrl uuid:(NSString * _Nullable)uuid providerId:(NSString * _Nullable)providerId providerExtraData:(MHSProviderExtraData * _Nullable)providerExtraData providerApiName:(NSString * _Nullable)providerApiName providerName:(NSString * _Nullable)providerName cardTokenID:(NSString * _Nullable)cardTokenID cardTokenData:(MHSCardTokenData * _Nullable)cardTokenData paymentMethods:(NSArray<MHSIntentMethodItem *> * _Nullable)paymentMethods plans:(NSArray<MHSPlan *> * _Nullable)plans providerRelatedFields:(MHSProviderRelatedFields * _Nullable)providerRelatedFields planMetadata:(MHSPlanMetadata * _Nullable)planMetadata isFinalRedirect:(MHSBoolean * _Nullable)isFinalRedirect __attribute__((swift_name("init(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:)"))) __attribute__((objc_designated_initializer));
+- (MHSIntentActionData *)doCopyTransaction:(MHSTransaction * _Nullable)transaction redirect:(MHSRedirect * _Nullable)redirect nativePaymentData:(MHSNativePaymentData * _Nullable)nativePaymentData formFields:(MHSFormFields * _Nullable)formFields formTitle:(NSString * _Nullable)formTitle retry:(MHSBoolean * _Nullable)retry iframeUrl:(NSString * _Nullable)iframeUrl uuid:(NSString * _Nullable)uuid providerId:(NSString * _Nullable)providerId providerExtraData:(MHSProviderExtraData * _Nullable)providerExtraData providerApiName:(NSString * _Nullable)providerApiName providerName:(NSString * _Nullable)providerName cardTokenID:(NSString * _Nullable)cardTokenID cardTokenData:(MHSCardTokenData * _Nullable)cardTokenData paymentMethods:(NSArray<MHSIntentMethodItem *> * _Nullable)paymentMethods plans:(NSArray<MHSPlan *> * _Nullable)plans providerRelatedFields:(MHSProviderRelatedFields * _Nullable)providerRelatedFields planMetadata:(MHSPlanMetadata * _Nullable)planMetadata isFinalRedirect:(MHSBoolean * _Nullable)isFinalRedirect __attribute__((swift_name("doCopy(transaction:redirect:nativePaymentData:formFields:formTitle:retry:iframeUrl:uuid:providerId:providerExtraData:providerApiName:providerName:cardTokenID:cardTokenData:paymentMethods:plans:providerRelatedFields:planMetadata:isFinalRedirect:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
@@ -2770,6 +2771,11 @@ __attribute__((swift_name("IntentActionData")))
 /**
  * @note annotations
  *   kotlinx.serialization.SerialName(value="iframe_url")
+*/
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="is_final_redirect")
 */
 
 /**
@@ -3709,8 +3715,9 @@ __attribute__((swift_name("NativePayData.GooglePay")))
 @property (readonly) NSString * _Nullable gatewayMerchantID __attribute__((swift_name("gatewayMerchantID")));
 @property (readonly) NSString * _Nullable merchantId __attribute__((swift_name("merchantId")));
 @property (readonly) NSString * _Nullable merchantName __attribute__((swift_name("merchantName")));
-- (instancetype)initWithCountryCode:(NSString * _Nullable)countryCode gateway:(NSString * _Nullable)gateway currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount gatewayMerchantID:(NSString * _Nullable)gatewayMerchantID merchantId:(NSString * _Nullable)merchantId merchantName:(NSString * _Nullable)merchantName allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks allowedCardAuthMethods:(NSArray<NSString *> * _Nullable)allowedCardAuthMethods __attribute__((swift_name("init(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:)"))) __attribute__((objc_designated_initializer));
-- (MHSNativePayDataGooglePay *)doCopyCountryCode:(NSString * _Nullable)countryCode gateway:(NSString * _Nullable)gateway currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount gatewayMerchantID:(NSString * _Nullable)gatewayMerchantID merchantId:(NSString * _Nullable)merchantId merchantName:(NSString * _Nullable)merchantName allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks allowedCardAuthMethods:(NSArray<NSString *> * _Nullable)allowedCardAuthMethods __attribute__((swift_name("doCopy(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:)")));
+@property (readonly) NSString * _Nullable methodID __attribute__((swift_name("methodID")));
+- (instancetype)initWithCountryCode:(NSString * _Nullable)countryCode gateway:(NSString * _Nullable)gateway currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount gatewayMerchantID:(NSString * _Nullable)gatewayMerchantID merchantId:(NSString * _Nullable)merchantId merchantName:(NSString * _Nullable)merchantName allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks allowedCardAuthMethods:(NSArray<NSString *> * _Nullable)allowedCardAuthMethods methodID:(NSString * _Nullable)methodID __attribute__((swift_name("init(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:)"))) __attribute__((objc_designated_initializer));
+- (MHSNativePayDataGooglePay *)doCopyCountryCode:(NSString * _Nullable)countryCode gateway:(NSString * _Nullable)gateway currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount gatewayMerchantID:(NSString * _Nullable)gatewayMerchantID merchantId:(NSString * _Nullable)merchantId merchantName:(NSString * _Nullable)merchantName allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks allowedCardAuthMethods:(NSArray<NSString *> * _Nullable)allowedCardAuthMethods methodID:(NSString * _Nullable)methodID __attribute__((swift_name("doCopy(countryCode:gateway:currencyCode:amount:gatewayMerchantID:merchantId:merchantName:allowedCardNetworks:allowedCardAuthMethods:methodID:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
@@ -3759,6 +3766,11 @@ __attribute__((swift_name("NativePayData.GooglePay")))
  * @note annotations
  *   kotlinx.serialization.SerialName(value="merchant_name")
 */
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="method_id")
+*/
 @end
 
 __attribute__((objc_subclassing_restricted))
@@ -3787,9 +3799,10 @@ __attribute__((swift_name("NativePayData.SamsungPay")))
 @property (readonly) NSString * _Nullable currencyCode __attribute__((swift_name("currencyCode")));
 @property (readonly) NSString * _Nullable merchantId __attribute__((swift_name("merchantId")));
 @property (readonly) NSString * _Nullable merchantName __attribute__((swift_name("merchantName")));
+@property (readonly) NSString * _Nullable methodID __attribute__((swift_name("methodID")));
 @property (readonly) NSString * _Nullable serviceId __attribute__((swift_name("serviceId")));
-- (instancetype)initWithServiceId:(NSString * _Nullable)serviceId merchantName:(NSString * _Nullable)merchantName merchantId:(NSString * _Nullable)merchantId countryCode:(NSString * _Nullable)countryCode currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks __attribute__((swift_name("init(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:)"))) __attribute__((objc_designated_initializer));
-- (MHSNativePayDataSamsungPay *)doCopyServiceId:(NSString * _Nullable)serviceId merchantName:(NSString * _Nullable)merchantName merchantId:(NSString * _Nullable)merchantId countryCode:(NSString * _Nullable)countryCode currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks __attribute__((swift_name("doCopy(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:)")));
+- (instancetype)initWithServiceId:(NSString * _Nullable)serviceId merchantName:(NSString * _Nullable)merchantName merchantId:(NSString * _Nullable)merchantId countryCode:(NSString * _Nullable)countryCode currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks methodID:(NSString * _Nullable)methodID __attribute__((swift_name("init(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:)"))) __attribute__((objc_designated_initializer));
+- (MHSNativePayDataSamsungPay *)doCopyServiceId:(NSString * _Nullable)serviceId merchantName:(NSString * _Nullable)merchantName merchantId:(NSString * _Nullable)merchantId countryCode:(NSString * _Nullable)countryCode currencyCode:(NSString * _Nullable)currencyCode amount:(MHSDouble * _Nullable)amount allowedCardNetworks:(NSArray<NSString *> * _Nullable)allowedCardNetworks methodID:(NSString * _Nullable)methodID __attribute__((swift_name("doCopy(serviceId:merchantName:merchantId:countryCode:currencyCode:amount:allowedCardNetworks:methodID:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
@@ -3822,6 +3835,11 @@ __attribute__((swift_name("NativePayData.SamsungPay")))
 /**
  * @note annotations
  *   kotlinx.serialization.SerialName(value="merchant_name")
+*/
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="method_id")
 */
 
 /**
@@ -4519,13 +4537,20 @@ __attribute__((objc_subclassing_restricted))
 __attribute__((swift_name("SubmitReceiptRequest")))
 @interface MHSSubmitReceiptRequest : MHSBase <MHSCommonParcelable>
 @property (class, readonly, getter=companion) MHSSubmitReceiptRequestCompanion *companion __attribute__((swift_name("companion")));
+@property (readonly) NSString * _Nullable methodId __attribute__((swift_name("methodId")));
 @property (readonly) NSString *receipt __attribute__((swift_name("receipt")));
 @property (readonly) NSDictionary<NSString *, NSString *> *receiptBillingData __attribute__((swift_name("receiptBillingData")));
-- (instancetype)initWithReceipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> *)receiptBillingData __attribute__((swift_name("init(receipt:receiptBillingData:)"))) __attribute__((objc_designated_initializer));
-- (MHSSubmitReceiptRequest *)doCopyReceipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> *)receiptBillingData __attribute__((swift_name("doCopy(receipt:receiptBillingData:)")));
+- (instancetype)initWithReceipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> *)receiptBillingData methodId:(NSString * _Nullable)methodId __attribute__((swift_name("init(receipt:receiptBillingData:methodId:)"))) __attribute__((objc_designated_initializer));
+- (MHSSubmitReceiptRequest *)doCopyReceipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> *)receiptBillingData methodId:(NSString * _Nullable)methodId __attribute__((swift_name("doCopy(receipt:receiptBillingData:methodId:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.EncodeDefault(mode=Mode.NEVER)
+ *   kotlinx.serialization.SerialName(value="method_id")
+*/
 
 /**
  * @note annotations
@@ -7604,8 +7629,11 @@ __attribute__((swift_name("CardBrand")))
 @property (readonly) MHSBrand *brand __attribute__((swift_name("brand")));
 @property (readonly) NSString *brandIconUrl __attribute__((swift_name("brandIconUrl")));
 @property (readonly) NSString *first6Digits __attribute__((swift_name("first6Digits")));
+@property (readonly) NSString * _Nullable first8Digits __attribute__((swift_name("first8Digits")));
+@property (readonly) NSString * _Nullable last4Digits __attribute__((swift_name("last4Digits")));
 - (instancetype)initWithBrand:(MHSBrand *)brand first6Digits:(NSString *)first6Digits brandIconUrl:(NSString *)brandIconUrl __attribute__((swift_name("init(brand:first6Digits:brandIconUrl:)"))) __attribute__((objc_designated_initializer));
-- (MHSCardBrand *)doCopyBrand:(MHSBrand *)brand first6Digits:(NSString *)first6Digits brandIconUrl:(NSString *)brandIconUrl __attribute__((swift_name("doCopy(brand:first6Digits:brandIconUrl:)")));
+- (instancetype)initWithBrand:(MHSBrand *)brand first6Digits:(NSString *)first6Digits brandIconUrl:(NSString *)brandIconUrl first8Digits:(NSString * _Nullable)first8Digits last4Digits:(NSString * _Nullable)last4Digits __attribute__((swift_name("init(brand:first6Digits:brandIconUrl:first8Digits:last4Digits:)"))) __attribute__((objc_designated_initializer));
+- (MHSCardBrand *)doCopyBrand:(MHSBrand *)brand first6Digits:(NSString *)first6Digits brandIconUrl:(NSString *)brandIconUrl first8Digits:(NSString * _Nullable)first8Digits last4Digits:(NSString * _Nullable)last4Digits __attribute__((swift_name("doCopy(brand:first6Digits:brandIconUrl:first8Digits:last4Digits:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
@@ -7623,6 +7651,16 @@ __attribute__((swift_name("CardBrand")))
 /**
  * @note annotations
  *   kotlinx.serialization.SerialName(value="first6Digits")
+*/
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="first8Digits")
+*/
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="last4Digits")
 */
 @end
 
@@ -8209,7 +8247,7 @@ __attribute__((swift_name("PaymentService")))
 /**
  * @note This method converts all Kotlin exceptions to errors.
 */
-- (void)submitReceiptPaymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData completionHandler:(void (^)(MHSPaymentInformation * _Nullable, NSError * _Nullable))completionHandler __attribute__((swift_name("submitReceipt(paymentIntentId:receipt:receiptBillingData:completionHandler:)")));
+- (void)submitReceiptPaymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData methodId:(NSString * _Nullable)methodId completionHandler:(void (^)(MHSPaymentInformation * _Nullable, NSError * _Nullable))completionHandler __attribute__((swift_name("submitReceipt(paymentIntentId:receipt:receiptBillingData:methodId:completionHandler:)")));
 
 /**
  * @note This method converts all Kotlin exceptions to errors.
@@ -8650,7 +8688,7 @@ __attribute__((swift_name("PaymentUseCase")))
 /**
  * @note This method converts all Kotlin exceptions to errors.
 */
-- (void)submitPaymentReceiptPaymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData completionHandler:(void (^)(MHSPaymentInformation * _Nullable, NSError * _Nullable))completionHandler __attribute__((swift_name("submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:completionHandler:)")));
+- (void)submitPaymentReceiptPaymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData methodId:(NSString * _Nullable)methodId completionHandler:(void (^)(MHSPaymentInformation * _Nullable, NSError * _Nullable))completionHandler __attribute__((swift_name("submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:methodId:completionHandler:)")));
 
 /**
  * @note This method converts all Kotlin exceptions to errors.
@@ -8991,8 +9029,10 @@ __attribute__((swift_name("CardFormConfiguration")))
 @property (readonly) NSDictionary<NSString *, NSString *> *cardHolderValidations __attribute__((swift_name("cardHolderValidations")));
 @property (readonly) BOOL enableCardNumberValidation __attribute__((swift_name("enableCardNumberValidation")));
 @property (readonly) BOOL isCardHolderNameRequired __attribute__((swift_name("isCardHolderNameRequired")));
+@property (readonly) BOOL isCvvRequired __attribute__((swift_name("isCvvRequired")));
 - (instancetype)initWithIsCardHolderNameRequired:(BOOL)isCardHolderNameRequired cardHolderValidations:(NSDictionary<NSString *, NSString *> *)cardHolderValidations enableCardNumberValidation:(BOOL)enableCardNumberValidation __attribute__((swift_name("init(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:)"))) __attribute__((objc_designated_initializer));
-- (MHSCardFormConfiguration *)doCopyIsCardHolderNameRequired:(BOOL)isCardHolderNameRequired cardHolderValidations:(NSDictionary<NSString *, NSString *> *)cardHolderValidations enableCardNumberValidation:(BOOL)enableCardNumberValidation __attribute__((swift_name("doCopy(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:)")));
+- (instancetype)initWithIsCardHolderNameRequired:(BOOL)isCardHolderNameRequired cardHolderValidations:(NSDictionary<NSString *, NSString *> *)cardHolderValidations enableCardNumberValidation:(BOOL)enableCardNumberValidation isCvvRequired:(BOOL)isCvvRequired __attribute__((swift_name("init(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:)"))) __attribute__((objc_designated_initializer));
+- (MHSCardFormConfiguration *)doCopyIsCardHolderNameRequired:(BOOL)isCardHolderNameRequired cardHolderValidations:(NSDictionary<NSString *, NSString *> *)cardHolderValidations enableCardNumberValidation:(BOOL)enableCardNumberValidation isCvvRequired:(BOOL)isCvvRequired __attribute__((swift_name("doCopy(isCardHolderNameRequired:cardHolderValidations:enableCardNumberValidation:isCvvRequired:)")));
 - (BOOL)isEqual:(id _Nullable)other __attribute__((swift_name("isEqual(_:)")));
 - (NSUInteger)hash __attribute__((swift_name("hash()")));
 - (NSString *)description __attribute__((swift_name("description()")));
@@ -9010,6 +9050,11 @@ __attribute__((swift_name("CardFormConfiguration")))
 /**
  * @note annotations
  *   kotlinx.serialization.SerialName(value="isCardHolderNameRequired")
+*/
+
+/**
+ * @note annotations
+ *   kotlinx.serialization.SerialName(value="isCvvRequired")
 */
 @end
 
@@ -9636,6 +9681,7 @@ __attribute__((swift_name("Type.Companion")))
 - (NSArray<MHSInstallmentPlan *> *)getInstallmentPlans __attribute__((swift_name("getInstallmentPlans()")));
 - (MHSIntentStateDetails * _Nullable)getIntentStateDetails __attribute__((swift_name("getIntentStateDetails()")));
 - (MHSRenderStrategy *)getRedirectStrategy __attribute__((swift_name("getRedirectStrategy()")));
+- (BOOL)shouldKeepEmbedOpen __attribute__((swift_name("shouldKeepEmbedOpen()")));
 @end
 
 @interface MHSInstallmentPlansResponse (Extensions)
@@ -9833,7 +9879,7 @@ __attribute__((swift_name("__SkieSuspendWrappersKt")))
 + (void)Skie_Suspend__36__sendSdkLogsDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver logs:(NSArray<MHSLogRecord *> *)logs suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__36__sendSdkLogs(dispatchReceiver:logs:suspendHandler:)")));
 + (void)Skie_Suspend__37__submitCardCVVDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver intentId:(NSString *)intentId cvv:(NSString *)cvv installmentPlanData:(MHSInstallmentPlanData * _Nullable)installmentPlanData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__37__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)")));
 + (void)Skie_Suspend__38__submitFormDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver intentId:(NSString *)intentId currentSelectedMethod:(NSString *)currentSelectedMethod cardFields:(NSDictionary<NSString *, NSString *> * _Nullable)cardFields billingFields:(NSDictionary<NSString *, NSString *> * _Nullable)billingFields shippingFields:(NSDictionary<NSString *, NSString *> * _Nullable)shippingFields vaultData:(MHSVaultData * _Nullable)vaultData saveCard:(MHSBoolean * _Nullable)saveCard installmentPlanData:(MHSInstallmentPlanData * _Nullable)installmentPlanData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__38__submitForm(dispatchReceiver:intentId:currentSelectedMethod:cardFields:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)")));
-+ (void)Skie_Suspend__39__submitReceiptDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver paymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__39__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:)")));
++ (void)Skie_Suspend__39__submitReceiptDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver paymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData methodId:(NSString * _Nullable)methodId suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__39__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)")));
 + (void)Skie_Suspend__3__loginDispatchReceiver:(MHSAuthUseCase *)dispatchReceiver email:(NSString *)email password:(NSString *)password suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__3__login(dispatchReceiver:email:password:suspendHandler:)")));
 + (void)Skie_Suspend__40__tokenizeReceiptDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver receipt:(NSString *)receipt methodId:(NSString *)methodId cardTokenIntentId:(NSString *)cardTokenIntentId suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__40__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)")));
 + (void)Skie_Suspend__41__updateDiscountDispatchReceiver:(id<MHSPaymentService>)dispatchReceiver intentId:(NSString *)intentId discount:(MHSDiscountItem *)discount suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__41__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)")));
@@ -9868,7 +9914,7 @@ __attribute__((swift_name("__SkieSuspendWrappersKt")))
 + (void)Skie_Suspend__68__submitCardCVVDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver intentId:(NSString *)intentId cvv:(NSString *)cvv installmentPlanData:(MHSInstallmentPlanData * _Nullable)installmentPlanData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__68__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)")));
 + (void)Skie_Suspend__69__submitFormDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver paymentIntentId:(NSString *)paymentIntentId method:(NSString *)method billingFields:(NSDictionary<NSString *, NSString *> * _Nullable)billingFields shippingFields:(NSDictionary<NSString *, NSString *> * _Nullable)shippingFields vaultData:(MHSVaultData * _Nullable)vaultData saveCard:(MHSBoolean * _Nullable)saveCard installmentPlanData:(MHSInstallmentPlanData * _Nullable)installmentPlanData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__69__submitForm(dispatchReceiver:paymentIntentId:method:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)")));
 + (void)Skie_Suspend__6__getDispatchReceiver:(MHSBaseService *)dispatchReceiver requestBuilder:(void (^)(MHSRequestBuilder *))requestBuilder suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__6__get(dispatchReceiver:requestBuilder:suspendHandler:)")));
-+ (void)Skie_Suspend__70__submitPaymentReceiptDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver paymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__70__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:suspendHandler:)")));
++ (void)Skie_Suspend__70__submitPaymentReceiptDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver paymentIntentId:(NSString *)paymentIntentId receipt:(NSString *)receipt receiptBillingData:(NSDictionary<NSString *, NSString *> * _Nullable)receiptBillingData methodId:(NSString * _Nullable)methodId suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__70__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)")));
 + (void)Skie_Suspend__71__tokenizeReceiptDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver receipt:(NSString *)receipt methodId:(NSString *)methodId cardTokenIntentId:(NSString *)cardTokenIntentId suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__71__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)")));
 + (void)Skie_Suspend__72__updateDiscountDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver intentId:(NSString *)intentId discount:(MHSDiscountItem *)discount suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__72__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)")));
 + (void)Skie_Suspend__73__updateFeesDispatchReceiver:(MHSPaymentUseCase *)dispatchReceiver intentId:(NSString *)intentId fees:(NSArray<MHSFeeItem *> *)fees suspendHandler:(MHSSkie_SuspendHandler *)suspendHandler __attribute__((swift_name("Skie_Suspend__73__updateFees(dispatchReceiver:intentId:fees:suspendHandler:)")));

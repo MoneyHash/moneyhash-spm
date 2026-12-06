@@ -55014,7 +55014,7 @@
           {
             "kind": "Function",
             "name": "submitReceipt",
-            "printedName": "submitReceipt(paymentIntentId:receipt:receiptBillingData:)",
+            "printedName": "submitReceipt(paymentIntentId:receipt:receiptBillingData:methodId:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -55061,11 +55061,25 @@
                   }
                 ],
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Func",
-            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE13submitReceipt15paymentIntentId7receipt0K11BillingDataSo0A11InformationCSS_SSSDyS2SGSgtYaKF",
-            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE13submitReceipt15paymentIntentId7receipt0K11BillingDataSo0A11InformationCSS_SSSDyS2SGSgtYaKF",
+            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE13submitReceipt15paymentIntentId7receipt0K11BillingData06methodJ0So0A11InformationCSS_SSSDyS2SGSgSSSgtYaKF",
+            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE13submitReceipt15paymentIntentId7receipt0K11BillingData06methodJ0So0A11InformationCSS_SSSDyS2SGSgSSSgtYaKF",
             "moduleName": "MoneyHashShared",
             "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
             "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
@@ -57036,7 +57050,7 @@
           {
             "kind": "Function",
             "name": "submitPaymentReceipt",
-            "printedName": "submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:)",
+            "printedName": "submitPaymentReceipt(paymentIntentId:receipt:receiptBillingData:methodId:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -57083,11 +57097,25 @@
                   }
                 ],
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Func",
-            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE20submitPaymentReceipt15paymentIntentId7receipt0M11BillingDataSo0A11InformationCSS_SSSDyS2SGSgtYaKF",
-            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE20submitPaymentReceipt15paymentIntentId7receipt0M11BillingDataSo0A11InformationCSS_SSSDyS2SGSgtYaKF",
+            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE20submitPaymentReceipt15paymentIntentId7receipt0M11BillingData06methodL0So0A11InformationCSS_SSSDyS2SGSgSSSgtYaKF",
+            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE20submitPaymentReceipt15paymentIntentId7receipt0M11BillingData06methodL0So0A11InformationCSS_SSSDyS2SGSgSSSgtYaKF",
             "moduleName": "MoneyHashShared",
             "intro_Macosx": "10.15",
             "intro_iOS": "13",
