@@ -40462,46 +40462,6 @@
           },
           {
             "kind": "Var",
-            "name": "baseUrl",
-            "printedName": "baseUrl",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:15MoneyHashShared11EnvironmentO7baseUrlSSvp",
-            "mangledName": "$s15MoneyHashShared11EnvironmentO7baseUrlSSvp",
-            "moduleName": "MoneyHashShared",
-            "declAttributes": [
-              "AccessControl"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:15MoneyHashShared11EnvironmentO7baseUrlSSvg",
-                "mangledName": "$s15MoneyHashShared11EnvironmentO7baseUrlSSvg",
-                "moduleName": "MoneyHashShared",
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
             "name": "debuggable",
             "printedName": "debuggable",
             "children": [
@@ -40535,46 +40495,6 @@
                 "declKind": "Accessor",
                 "usr": "s:15MoneyHashShared11EnvironmentO10debuggableSbvg",
                 "mangledName": "$s15MoneyHashShared11EnvironmentO10debuggableSbvg",
-                "moduleName": "MoneyHashShared",
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "embedUrl",
-            "printedName": "embedUrl",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:15MoneyHashShared11EnvironmentO8embedUrlSSvp",
-            "mangledName": "$s15MoneyHashShared11EnvironmentO8embedUrlSSvp",
-            "moduleName": "MoneyHashShared",
-            "declAttributes": [
-              "AccessControl"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:15MoneyHashShared11EnvironmentO8embedUrlSSvg",
-                "mangledName": "$s15MoneyHashShared11EnvironmentO8embedUrlSSvg",
                 "moduleName": "MoneyHashShared",
                 "accessorKind": "get"
               }
@@ -40661,84 +40581,39 @@
             ]
           },
           {
-            "kind": "Var",
-            "name": "vaultFormImagesUrl",
-            "printedName": "vaultFormImagesUrl",
+            "kind": "Function",
+            "name": "hosts",
+            "printedName": "hosts(region:)",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
+                "name": "Hosts",
+                "printedName": "MoneyHashShared.Hosts",
+                "usr": "c:objc(cs)MHSHosts"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MoneyHashShared.Region?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Region",
+                    "printedName": "MoneyHashShared.Region",
+                    "usr": "s:15MoneyHashShared6RegionO"
+                  }
+                ],
+                "usr": "s:Sq"
               }
             ],
-            "declKind": "Var",
-            "usr": "s:15MoneyHashShared11EnvironmentO18vaultFormImagesUrlSSvp",
-            "mangledName": "$s15MoneyHashShared11EnvironmentO18vaultFormImagesUrlSSvp",
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared11EnvironmentO5hosts6regionSo8MHSHostsCAA6RegionOSg_tF",
+            "mangledName": "$s15MoneyHashShared11EnvironmentO5hosts6regionSo8MHSHostsCAA6RegionOSg_tF",
             "moduleName": "MoneyHashShared",
             "declAttributes": [
               "AccessControl"
             ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:15MoneyHashShared11EnvironmentO18vaultFormImagesUrlSSvg",
-                "mangledName": "$s15MoneyHashShared11EnvironmentO18vaultFormImagesUrlSSvg",
-                "moduleName": "MoneyHashShared",
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "vaultUrl",
-            "printedName": "vaultUrl",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:15MoneyHashShared11EnvironmentO8vaultUrlSSvp",
-            "mangledName": "$s15MoneyHashShared11EnvironmentO8vaultUrlSSvp",
-            "moduleName": "MoneyHashShared",
-            "declAttributes": [
-              "AccessControl"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:15MoneyHashShared11EnvironmentO8vaultUrlSSvg",
-                "mangledName": "$s15MoneyHashShared11EnvironmentO8vaultUrlSSvg",
-                "moduleName": "MoneyHashShared",
-                "accessorKind": "get"
-              }
-            ]
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -41144,6 +41019,648 @@
                     "name": "__Environment",
                     "printedName": "MoneyHashShared.__Environment",
                     "usr": "c:objc(cs)MHSEnvironment"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "BitwiseCopyable",
+            "printedName": "BitwiseCopyable",
+            "usr": "s:s15BitwiseCopyableP",
+            "mangledName": "$ss15BitwiseCopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "MoneyHashShared",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Region",
+        "printedName": "Region",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "sa",
+            "printedName": "sa",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(MoneyHashShared.Region.Type) -> MoneyHashShared.Region",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Region",
+                    "printedName": "MoneyHashShared.Region",
+                    "usr": "s:15MoneyHashShared6RegionO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "MoneyHashShared.Region.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Region",
+                        "printedName": "MoneyHashShared.Region",
+                        "usr": "s:15MoneyHashShared6RegionO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:15MoneyHashShared6RegionO2sayA2CmF",
+            "mangledName": "$s15MoneyHashShared6RegionO2sayA2CmF",
+            "moduleName": "MoneyHashShared",
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO4nameSSvp",
+            "mangledName": "$s15MoneyHashShared6RegionO4nameSSvp",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO4nameSSvg",
+                "mangledName": "$s15MoneyHashShared6RegionO4nameSSvg",
+                "moduleName": "MoneyHashShared",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "ordinal",
+            "printedName": "ordinal",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO7ordinals5Int32Vvp",
+            "mangledName": "$s15MoneyHashShared6RegionO7ordinals5Int32Vvp",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int32",
+                    "printedName": "Swift.Int32",
+                    "usr": "s:s5Int32V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO7ordinals5Int32Vvg",
+                "mangledName": "$s15MoneyHashShared6RegionO7ordinals5Int32Vvg",
+                "moduleName": "MoneyHashShared",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "value",
+            "printedName": "value",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO5valueSSvp",
+            "mangledName": "$s15MoneyHashShared6RegionO5valueSSvp",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO5valueSSvg",
+                "mangledName": "$s15MoneyHashShared6RegionO5valueSSvg",
+                "moduleName": "MoneyHashShared",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "companion",
+            "printedName": "companion",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Companion",
+                "printedName": "MoneyHashShared.__Region.Companion",
+                "usr": "c:objc(cs)MHSRegionCompanion"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO9companionSo18MHSRegionCompanionCvpZ",
+            "mangledName": "$s15MoneyHashShared6RegionO9companionSo18MHSRegionCompanionCvpZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Companion",
+                    "printedName": "MoneyHashShared.__Region.Companion",
+                    "usr": "c:objc(cs)MHSRegionCompanion"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO9companionSo18MHSRegionCompanionCvgZ",
+                "mangledName": "$s15MoneyHashShared6RegionO9companionSo18MHSRegionCompanionCvgZ",
+                "moduleName": "MoneyHashShared",
+                "static": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "__Region",
+                "printedName": "MoneyHashShared.__Region",
+                "usr": "c:objc(cs)MHSRegion"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MoneyHashShared.Region?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Region",
+                    "printedName": "MoneyHashShared.Region",
+                    "usr": "s:15MoneyHashShared6RegionO"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO26_forceBridgeFromObjectiveC_6resultySo9MHSRegionC_ACSgztFZ",
+            "mangledName": "$s15MoneyHashShared6RegionO26_forceBridgeFromObjectiveC_6resultySo9MHSRegionC_ACSgztFZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "__Region",
+                "printedName": "MoneyHashShared.__Region",
+                "usr": "c:objc(cs)MHSRegion"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MoneyHashShared.Region?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Region",
+                    "printedName": "MoneyHashShared.Region",
+                    "usr": "s:15MoneyHashShared6RegionO"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO34_conditionallyBridgeFromObjectiveC_6resultSbSo9MHSRegionC_ACSgztFZ",
+            "mangledName": "$s15MoneyHashShared6RegionO34_conditionallyBridgeFromObjectiveC_6resultSbSo9MHSRegionC_ACSgztFZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Region",
+                "printedName": "MoneyHashShared.Region",
+                "usr": "s:15MoneyHashShared6RegionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MoneyHashShared.__Region?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "__Region",
+                    "printedName": "MoneyHashShared.__Region",
+                    "usr": "c:objc(cs)MHSRegion"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO36_unconditionallyBridgeFromObjectiveCyACSo9MHSRegionCSgFZ",
+            "mangledName": "$s15MoneyHashShared6RegionO36_unconditionallyBridgeFromObjectiveCyACSo9MHSRegionCSgFZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "__Region",
+                "printedName": "MoneyHashShared.__Region",
+                "usr": "c:objc(cs)MHSRegion"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO19_bridgeToObjectiveCSo9MHSRegionCyF",
+            "mangledName": "$s15MoneyHashShared6RegionO19_bridgeToObjectiveCSo9MHSRegionCyF",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Region",
+                "printedName": "MoneyHashShared.Region",
+                "usr": "s:15MoneyHashShared6RegionO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Region",
+                "printedName": "MoneyHashShared.Region",
+                "usr": "s:15MoneyHashShared6RegionO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s15MoneyHashShared6RegionO2eeoiySbAC_ACtFZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO9hashValueSivp",
+            "mangledName": "$s15MoneyHashShared6RegionO9hashValueSivp",
+            "moduleName": "MoneyHashShared",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO9hashValueSivg",
+                "mangledName": "$s15MoneyHashShared6RegionO9hashValueSivg",
+                "moduleName": "MoneyHashShared",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s15MoneyHashShared6RegionO4hash4intoys6HasherVz_tF",
+            "moduleName": "MoneyHashShared",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "allCases",
+            "printedName": "allCases",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[MoneyHashShared.Region]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Region",
+                    "printedName": "MoneyHashShared.Region",
+                    "usr": "s:15MoneyHashShared6RegionO"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15MoneyHashShared6RegionO8allCasesSayACGvpZ",
+            "mangledName": "$s15MoneyHashShared6RegionO8allCasesSayACGvpZ",
+            "moduleName": "MoneyHashShared",
+            "static": true,
+            "implicit": true,
+            "declAttributes": [
+              "Nonisolated"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[MoneyHashShared.Region]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Region",
+                        "printedName": "MoneyHashShared.Region",
+                        "usr": "s:15MoneyHashShared6RegionO"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:15MoneyHashShared6RegionO8allCasesSayACGvgZ",
+                "mangledName": "$s15MoneyHashShared6RegionO8allCasesSayACGvgZ",
+                "moduleName": "MoneyHashShared",
+                "static": true,
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "toKotlinEnum",
+            "printedName": "toKotlinEnum()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "__Region",
+                "printedName": "MoneyHashShared.__Region",
+                "usr": "c:objc(cs)MHSRegion"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15MoneyHashShared6RegionO12toKotlinEnumSo9MHSRegionCyF",
+            "mangledName": "$s15MoneyHashShared6RegionO12toKotlinEnumSo9MHSRegionCyF",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:15MoneyHashShared6RegionO",
+        "mangledName": "$s15MoneyHashShared6RegionO",
+        "moduleName": "MoneyHashShared",
+        "declAttributes": [
+          "AccessControl",
+          "Frozen"
+        ],
+        "isEnumExhaustive": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CaseIterable",
+            "printedName": "CaseIterable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "AllCases",
+                "printedName": "AllCases",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[MoneyHashShared.Region]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Region",
+                        "printedName": "MoneyHashShared.Region",
+                        "usr": "s:15MoneyHashShared6RegionO"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s12CaseIterableP",
+            "mangledName": "$ss12CaseIterableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "__Region",
+                    "printedName": "MoneyHashShared.__Region",
+                    "usr": "c:objc(cs)MHSRegion"
                   }
                 ]
               }
@@ -53867,6 +54384,193 @@
         "children": [
           {
             "kind": "Function",
+            "name": "checkBNPLEligibility",
+            "printedName": "checkBNPLEligibility(intentId:method:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BNPLEligibility",
+                "printedName": "MoneyHashShared.BNPLEligibility",
+                "usr": "c:objc(cs)MHSBNPLEligibility"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE20checkBNPLEligibility8intentId6methodSo18MHSBNPLEligibilityCSS_SStYaKF",
+            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE20checkBNPLEligibility8intentId6methodSo18MHSBNPLEligibilityCSS_SStYaKF",
+            "moduleName": "MoneyHashShared",
+            "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
+            "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "checkBNPLEligibility",
+            "printedName": "checkBNPLEligibility(method:amount:currency:phoneNumber:email:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BNPLEligibility",
+                "printedName": "MoneyHashShared.BNPLEligibility",
+                "usr": "c:objc(cs)MHSBNPLEligibility"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE20checkBNPLEligibility6method6amount8currency11phoneNumber5emailSo18MHSBNPLEligibilityCSS_SdS3StYaKF",
+            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE20checkBNPLEligibility6method6amount8currency11phoneNumber5emailSo18MHSBNPLEligibilityCSS_SdS3StYaKF",
+            "moduleName": "MoneyHashShared",
+            "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
+            "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "convertAmount",
+            "printedName": "convertAmount(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ConvertAmountResponse",
+                "printedName": "MoneyHashShared.ConvertAmountResponse",
+                "usr": "c:objc(cs)MHSConvertAmountResponse"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE13convertAmount6amount8currency16targetCurrencies19detectLocalCurrency7payerIpSo010MHSConvertG8ResponseCSd_SSSaySSGSbSSSgtYaKF",
+            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE13convertAmount6amount8currency16targetCurrencies19detectLocalCurrency7payerIpSo010MHSConvertG8ResponseCSd_SSSaySSGSbSSSgtYaKF",
+            "moduleName": "MoneyHashShared",
+            "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
+            "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "createCardToken",
             "printedName": "createCardToken(cardIntentId:cardData:)",
             "children": [
@@ -54543,6 +55247,47 @@
             "declKind": "Func",
             "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE20getSubscriptionPlans11planGroupId08customerK0SaySo19MHSSubscriptionPlanCGSS_SStYaKF",
             "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE20getSubscriptionPlans11planGroupId08customerK0SaySo19MHSSubscriptionPlanCGSS_SStYaKF",
+            "moduleName": "MoneyHashShared",
+            "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
+            "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getSupportedCurrencies",
+            "printedName": "getSupportedCurrencies()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[MoneyHashShared.Currency]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "MoneyHashShared.Currency",
+                    "usr": "c:objc(cs)MHSCurrency"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentServiceP15MoneyHashSharedE22getSupportedCurrenciesSaySo11MHSCurrencyCGyYaKF",
+            "mangledName": "$sSo17MHSPaymentServiceP15MoneyHashSharedE22getSupportedCurrenciesSaySo11MHSCurrencyCGyYaKF",
             "moduleName": "MoneyHashShared",
             "genericSig": "<τ_0_0 where τ_0_0 : MoneyHashShared.PaymentService>",
             "sugared_genericSig": "<Self where Self : MoneyHashShared.PaymentService>",
@@ -55875,6 +56620,187 @@
         "children": [
           {
             "kind": "Function",
+            "name": "checkBNPLEligibility",
+            "printedName": "checkBNPLEligibility(intentId:method:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BNPLEligibility",
+                "printedName": "MoneyHashShared.BNPLEligibility",
+                "usr": "c:objc(cs)MHSBNPLEligibility"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE20checkBNPLEligibility8intentId6methodSo18MHSBNPLEligibilityCSS_SStYaKF",
+            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE20checkBNPLEligibility8intentId6methodSo18MHSBNPLEligibilityCSS_SStYaKF",
+            "moduleName": "MoneyHashShared",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "checkBNPLEligibility",
+            "printedName": "checkBNPLEligibility(method:amount:currency:phoneNumber:email:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BNPLEligibility",
+                "printedName": "MoneyHashShared.BNPLEligibility",
+                "usr": "c:objc(cs)MHSBNPLEligibility"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE20checkBNPLEligibility6method6amount8currency11phoneNumber5emailSo18MHSBNPLEligibilityCSS_SdS3StYaKF",
+            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE20checkBNPLEligibility6method6amount8currency11phoneNumber5emailSo18MHSBNPLEligibilityCSS_SdS3StYaKF",
+            "moduleName": "MoneyHashShared",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "convertAmount",
+            "printedName": "convertAmount(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ConvertAmountResponse",
+                "printedName": "MoneyHashShared.ConvertAmountResponse",
+                "usr": "c:objc(cs)MHSConvertAmountResponse"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE13convertAmount6amount8currency16targetCurrencies19detectLocalCurrency7payerIpSo010MHSConvertH8ResponseCSd_SSSaySSGSbSSSgtYaKF",
+            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE13convertAmount6amount8currency16targetCurrencies19detectLocalCurrency7payerIpSo010MHSConvertH8ResponseCSd_SSSaySSGSbSSSgtYaKF",
+            "moduleName": "MoneyHashShared",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "deleteSavedCard",
             "printedName": "deleteSavedCard(cardTokenId:intentSecret:)",
             "children": [
@@ -56457,6 +57383,45 @@
             "declKind": "Func",
             "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE20getSubscriptionPlans11planGroupId08customerL0SaySo19MHSSubscriptionPlanCGSS_SStYaKF",
             "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE20getSubscriptionPlans11planGroupId08customerL0SaySo19MHSSubscriptionPlanCGSS_SStYaKF",
+            "moduleName": "MoneyHashShared",
+            "intro_Macosx": "10.15",
+            "intro_iOS": "13",
+            "intro_tvOS": "13",
+            "intro_watchOS": "6",
+            "declAttributes": [
+              "AccessControl",
+              "Available",
+              "Available",
+              "Available",
+              "Available"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getSupportedCurrencies",
+            "printedName": "getSupportedCurrencies()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[MoneyHashShared.Currency]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "MoneyHashShared.Currency",
+                    "usr": "c:objc(cs)MHSCurrency"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17MHSPaymentUseCaseC15MoneyHashSharedE22getSupportedCurrenciesSaySo11MHSCurrencyCGyYaKF",
+            "mangledName": "$sSo17MHSPaymentUseCaseC15MoneyHashSharedE22getSupportedCurrenciesSaySo11MHSCurrencyCGyYaKF",
             "moduleName": "MoneyHashShared",
             "intro_Macosx": "10.15",
             "intro_iOS": "13",
@@ -60297,6 +61262,116 @@
         "inheritsConvenienceInitializers": true,
         "superclassNames": [
           "MoneyHashShared.KotlinEnum<MoneyHashShared.__Environment>",
+          "MoneyHashShared.KotlinBase",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "__Region",
+        "printedName": "__Region",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "toSwiftEnum",
+            "printedName": "toSwiftEnum()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Region",
+                "printedName": "MoneyHashShared.Region",
+                "usr": "s:15MoneyHashShared6RegionO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So9MHSRegionC15MoneyHashSharedE11toSwiftEnumAC6RegionOyF",
+            "mangledName": "$sSo9MHSRegionC15MoneyHashSharedE11toSwiftEnumAC6RegionOyF",
+            "moduleName": "MoneyHashShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)MHSRegion",
+        "moduleName": "MoneyHashShared",
+        "objc_name": "MHSRegion",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)MHSKotlinEnum",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "MoneyHashShared.KotlinEnum<MoneyHashShared.__Region>",
           "MoneyHashShared.KotlinBase",
           "ObjectiveC.NSObject"
         ],

@@ -1843,7 +1843,7 @@ Classes:
     - Position: 0
       Type: "MHSKtor_client_coreHttpClient * _Nonnull"
     - Position: 1
-      Type: "NSString * _Nonnull"
+      Type: "NSString * _Nonnull (^ _Nonnull)(void)"
     - Position: 2
       Type: "BOOL"
   - Selector: "deleteRequestBuilder:completionHandler:"
@@ -2046,7 +2046,7 @@ Classes:
     SwiftName: "init(baseUrl:enableLogs:)"
     Parameters:
     - Position: 0
-      Type: "NSString * _Nonnull"
+      Type: "NSString * _Nonnull (^ _Nonnull)(void)"
     - Position: 1
       Type: "BOOL"
   - Selector: "buildRequestRequestBuilder:method:"
@@ -5116,14 +5116,18 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "requireCvv"
     Type: "MHSBoolean * _Nullable"
+  - Name: "tokensAvailable"
+    PropertyKind: "Instance"
+    SwiftName: "tokensAvailable"
+    Type: "MHSTokensAvailable * _Nullable"
   - Name: "type"
     PropertyKind: "Instance"
     SwiftName: "type"
     Type: "MHSMethodType * _Nullable"
   Methods:
-  - Selector: "initWithId:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:"
+  - Selector: "initWithId:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:tokensAvailable:"
     MethodKind: "Instance"
-    SwiftName: "init(id:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:)"
+    SwiftName: "init(id:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:tokensAvailable:)"
     Parameters:
     - Position: 0
       Type: "NSString * _Nullable"
@@ -5147,9 +5151,11 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 10
       Type: "MHSMethodType * _Nullable"
-  - Selector: "doCopyId:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:"
+    - Position: 11
+      Type: "MHSTokensAvailable * _Nullable"
+  - Selector: "doCopyId:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:tokensAvailable:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(id:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:)"
+    SwiftName: "doCopy(id:brand:last4:expiryMonth:expiryYear:country:logo:requireCvv:cvvConfig:bin:type:tokensAvailable:)"
     ResultType: "MHSSavedCard * _Nonnull"
     Parameters:
     - Position: 0
@@ -5174,6 +5180,8 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 10
       Type: "MHSMethodType * _Nullable"
+    - Position: 11
+      Type: "MHSTokensAvailable * _Nullable"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -5191,6 +5199,65 @@ Classes:
     ResultType: "NSString * _Nonnull"
 - Name: "MHSSavedCardCompanion"
   SwiftName: "SavedCard.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSTokensAvailable"
+  SwiftName: "TokensAvailable"
+  Properties:
+  - Name: "network"
+    PropertyKind: "Instance"
+    SwiftName: "network"
+    Type: "MHSBoolean * _Nullable"
+  - Name: "pan"
+    PropertyKind: "Instance"
+    SwiftName: "pan"
+    Type: "MHSBoolean * _Nullable"
+  - Name: "provider"
+    PropertyKind: "Instance"
+    SwiftName: "provider"
+    Type: "MHSBoolean * _Nullable"
+  Methods:
+  - Selector: "initWithNetwork:pan:provider:"
+    MethodKind: "Instance"
+    SwiftName: "init(network:pan:provider:)"
+    Parameters:
+    - Position: 0
+      Type: "MHSBoolean * _Nullable"
+    - Position: 1
+      Type: "MHSBoolean * _Nullable"
+    - Position: 2
+      Type: "MHSBoolean * _Nullable"
+  - Selector: "doCopyNetwork:pan:provider:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(network:pan:provider:)"
+    ResultType: "MHSTokensAvailable * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "MHSBoolean * _Nullable"
+    - Position: 1
+      Type: "MHSBoolean * _Nullable"
+    - Position: 2
+      Type: "MHSBoolean * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSTokensAvailableCompanion"
+  SwiftName: "TokensAvailable.Companion"
   Methods:
   - Selector: "serializer"
     MethodKind: "Instance"
@@ -7143,6 +7210,65 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "init(name:ordinal:)"
     Availability: "nonswift"
+- Name: "MHSCurrency"
+  SwiftName: "Currency"
+  Properties:
+  - Name: "code"
+    PropertyKind: "Instance"
+    SwiftName: "code"
+    Type: "NSString * _Nonnull"
+  - Name: "minorUnit"
+    PropertyKind: "Instance"
+    SwiftName: "minorUnit"
+    Type: "int32_t"
+  - Name: "name"
+    PropertyKind: "Instance"
+    SwiftName: "name"
+    Type: "NSString * _Nonnull"
+  Methods:
+  - Selector: "initWithCode:name:minorUnit:"
+    MethodKind: "Instance"
+    SwiftName: "init(code:name:minorUnit:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "int32_t"
+  - Selector: "doCopyCode:name:minorUnit:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(code:name:minorUnit:)"
+    ResultType: "MHSCurrency * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "int32_t"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSCurrencyCompanion"
+  SwiftName: "Currency.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
 - Name: "MHSSubscriptionPlanGroupsResponse"
   SwiftName: "SubscriptionPlanGroupsResponse"
   Properties:
@@ -8420,6 +8546,215 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "serializer()"
     ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSConvertAmountResponse"
+  SwiftName: "ConvertAmountResponse"
+  Properties:
+  - Name: "amount"
+    PropertyKind: "Instance"
+    SwiftName: "amount"
+    Type: "double"
+  - Name: "conversions"
+    PropertyKind: "Instance"
+    SwiftName: "conversions"
+    Type: "NSArray<MHSConvertedAmount *> * _Nonnull"
+  - Name: "currency"
+    PropertyKind: "Instance"
+    SwiftName: "currency"
+    Type: "NSString * _Nonnull"
+  - Name: "localCurrency"
+    PropertyKind: "Instance"
+    SwiftName: "localCurrency"
+    Type: "NSString * _Nullable"
+  Methods:
+  - Selector: "initWithAmount:currency:localCurrency:conversions:"
+    MethodKind: "Instance"
+    SwiftName: "init(amount:currency:localCurrency:conversions:)"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nullable"
+    - Position: 3
+      Type: "NSArray<MHSConvertedAmount *> * _Nonnull"
+  - Selector: "doCopyAmount:currency:localCurrency:conversions:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(amount:currency:localCurrency:conversions:)"
+    ResultType: "MHSConvertAmountResponse * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nullable"
+    - Position: 3
+      Type: "NSArray<MHSConvertedAmount *> * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSConvertAmountResponseCompanion"
+  SwiftName: "ConvertAmountResponse.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSConvertedAmount"
+  SwiftName: "ConvertedAmount"
+  Properties:
+  - Name: "amount"
+    PropertyKind: "Instance"
+    SwiftName: "amount"
+    Type: "double"
+  - Name: "currency"
+    PropertyKind: "Instance"
+    SwiftName: "currency"
+    Type: "NSString * _Nonnull"
+  - Name: "minorUnit"
+    PropertyKind: "Instance"
+    SwiftName: "minorUnit"
+    Type: "int32_t"
+  - Name: "rate"
+    PropertyKind: "Instance"
+    SwiftName: "rate"
+    Type: "double"
+  - Name: "rateAt"
+    PropertyKind: "Instance"
+    SwiftName: "rateAt"
+    Type: "NSString * _Nonnull"
+  - Name: "source"
+    PropertyKind: "Instance"
+    SwiftName: "source"
+    Type: "NSString * _Nonnull"
+  Methods:
+  - Selector: "initWithCurrency:amount:minorUnit:rate:rateAt:source:"
+    MethodKind: "Instance"
+    SwiftName: "init(currency:amount:minorUnit:rate:rateAt:source:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "int32_t"
+    - Position: 3
+      Type: "double"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "NSString * _Nonnull"
+  - Selector: "doCopyCurrency:amount:minorUnit:rate:rateAt:source:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(currency:amount:minorUnit:rate:rateAt:source:)"
+    ResultType: "MHSConvertedAmount * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "int32_t"
+    - Position: 3
+      Type: "double"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "NSString * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSConvertedAmountCompanion"
+  SwiftName: "ConvertedAmount.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSBNPLEligibility"
+  SwiftName: "BNPLEligibility"
+  Properties:
+  - Name: "eligible"
+    PropertyKind: "Instance"
+    SwiftName: "eligible"
+    Type: "MHSBoolean * _Nullable"
+  - Name: "method"
+    PropertyKind: "Instance"
+    SwiftName: "method"
+    Type: "NSString * _Nonnull"
+  - Name: "reason"
+    PropertyKind: "Instance"
+    SwiftName: "reason"
+    Type: "NSString * _Nullable"
+  Methods:
+  - Selector: "initWithMethod:eligible:reason:"
+    MethodKind: "Instance"
+    SwiftName: "init(method:eligible:reason:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "MHSBoolean * _Nullable"
+    - Position: 2
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyMethod:eligible:reason:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(method:eligible:reason:)"
+    ResultType: "MHSBNPLEligibility * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "MHSBoolean * _Nullable"
+    - Position: 2
+      Type: "NSString * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSBNPLEligibilityCompanion"
+  SwiftName: "BNPLEligibility.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
 - Name: "MHSFeatureFlagUseCase"
   SwiftName: "FeatureFlagUseCase"
   Methods:
@@ -8655,14 +8990,65 @@ Classes:
   SwiftName: "__Environment"
   SwiftPrivate: true
   Properties:
-  - Name: "baseUrl"
-    PropertyKind: "Instance"
-    SwiftName: "baseUrl"
-    Type: "NSString * _Nonnull"
   - Name: "debuggable"
     PropertyKind: "Instance"
     SwiftName: "debuggable"
     Type: "BOOL"
+  - Name: "staging"
+    PropertyKind: "Class"
+    SwiftName: "staging"
+    Type: "MHSEnvironment * _Nonnull"
+  - Name: "production"
+    PropertyKind: "Class"
+    SwiftName: "production"
+    Type: "MHSEnvironment * _Nonnull"
+  Methods:
+  - Selector: "hostsRegion:"
+    MethodKind: "Instance"
+    SwiftName: "hosts(region:)"
+    ResultType: "MHSHosts * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "MHSRegion * _Nullable"
+  - Selector: "initWithName:ordinal:"
+    MethodKind: "Instance"
+    SwiftName: "init(name:ordinal:)"
+    Availability: "nonswift"
+- Name: "MHSRegion"
+  SwiftBridge: "Region"
+  SwiftName: "__Region"
+  SwiftPrivate: true
+  Properties:
+  - Name: "value"
+    PropertyKind: "Instance"
+    SwiftName: "value"
+    Type: "NSString * _Nonnull"
+  - Name: "sa"
+    PropertyKind: "Class"
+    SwiftName: "sa"
+    Type: "MHSRegion * _Nonnull"
+  Methods:
+  - Selector: "initWithName:ordinal:"
+    MethodKind: "Instance"
+    SwiftName: "init(name:ordinal:)"
+    Availability: "nonswift"
+- Name: "MHSRegionCompanion"
+  SwiftName: "__Region.Companion"
+  Methods:
+  - Selector: "fromValue:"
+    MethodKind: "Instance"
+    SwiftName: "from(value:)"
+    ResultType: "MHSRegion * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+- Name: "MHSHosts"
+  SwiftName: "Hosts"
+  Properties:
+  - Name: "baseUrl"
+    PropertyKind: "Instance"
+    SwiftName: "baseUrl"
+    Type: "NSString * _Nonnull"
   - Name: "embedUrl"
     PropertyKind: "Instance"
     SwiftName: "embedUrl"
@@ -8675,27 +9061,66 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "vaultUrl"
     Type: "NSString * _Nonnull"
-  - Name: "staging"
-    PropertyKind: "Class"
-    SwiftName: "staging"
-    Type: "MHSEnvironment * _Nonnull"
-  - Name: "production"
-    PropertyKind: "Class"
-    SwiftName: "production"
-    Type: "MHSEnvironment * _Nonnull"
   Methods:
-  - Selector: "initWithName:ordinal:"
+  - Selector: "initWithBaseUrl:embedUrl:vaultUrl:vaultFormImagesUrl:"
     MethodKind: "Instance"
-    SwiftName: "init(name:ordinal:)"
-    Availability: "nonswift"
+    SwiftName: "init(baseUrl:embedUrl:vaultUrl:vaultFormImagesUrl:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+  - Selector: "doCopyBaseUrl:embedUrl:vaultUrl:vaultFormImagesUrl:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(baseUrl:embedUrl:vaultUrl:vaultFormImagesUrl:)"
+    ResultType: "MHSHosts * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
 - Name: "MHSMoneyHashStore"
   SwiftName: "MoneyHashStore"
   Properties:
+  - Name: "hosts"
+    PropertyKind: "Instance"
+    SwiftName: "hosts"
+    Type: "MHSHosts * _Nonnull"
   - Name: "intentSecret"
     PropertyKind: "Instance"
     SwiftName: "intentSecret"
     Type: "NSString * _Nullable"
   Methods:
+  - Selector: "isEmbedUrlUrl:"
+    MethodKind: "Instance"
+    SwiftName: "isEmbedUrl(url:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
   - Selector: "setCardFormConfigurationValue:"
     MethodKind: "Instance"
     SwiftName: "setCardFormConfiguration(value:)"
@@ -8724,6 +9149,13 @@ Classes:
     Parameters:
     - Position: 0
       Type: "NSString * _Nullable"
+  - Selector: "setRegionValue:"
+    MethodKind: "Instance"
+    SwiftName: "setRegion(value:)"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "MHSRegion * _Nullable"
 - Name: "MHSCardFormConfiguration"
   SwiftName: "CardFormConfiguration"
   Properties:
@@ -8832,6 +9264,54 @@ Classes:
     Parameters:
     - Position: 0
       Type: "id<MHSPaymentService> _Nonnull"
+  - Selector: "checkBNPLEligibilityIntentId:method:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__checkBNPLEligibility(intentId:method:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "void (^ _Nonnull)(MHSBNPLEligibility * _Nullable, NSError * _Nullable)"
+  - Selector: "checkBNPLEligibilityMethod:amount:currency:phoneNumber:email:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__checkBNPLEligibility(method:amount:currency:phoneNumber:email:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "void (^ _Nonnull)(MHSBNPLEligibility * _Nullable, NSError * _Nullable)"
+  - Selector: "convertAmountAmount:currency:targetCurrencies:detectLocalCurrency:payerIp:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__convertAmount(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 3
+      Type: "BOOL"
+    - Position: 4
+      Type: "NSString * _Nullable"
+    - Position: 5
+      Type: "void (^ _Nonnull)(MHSConvertAmountResponse * _Nullable, NSError * _Nullable)"
   - Selector: "deleteSavedCardCardTokenId:intentSecret:completionHandler:"
     MethodKind: "Instance"
     SwiftName: "__deleteSavedCard(cardTokenId:intentSecret:completionHandler:)"
@@ -8962,6 +9442,14 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "void (^ _Nonnull)(NSArray<MHSSubscriptionPlan *> * _Nullable, NSError * _Nullable)"
+  - Selector: "getSupportedCurrenciesWithCompletionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__getSupportedCurrencies(completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "void (^ _Nonnull)(NSArray<MHSCurrency *> * _Nullable, NSError * _Nullable)"
   - Selector: "proceedWithPaymentMethodIntentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:completionHandler:"
     MethodKind: "Instance"
     SwiftName: "__proceedWithPaymentMethod(intentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:completionHandler:)"
@@ -13492,6 +13980,124 @@ Classes:
     MethodKind: "Instance"
     SwiftName: "serializer()"
     ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSBNPLEligibilityRequest"
+  SwiftName: "BNPLEligibilityRequest"
+  Properties:
+  - Name: "amount"
+    PropertyKind: "Instance"
+    SwiftName: "amount"
+    Type: "MHSDouble * _Nullable"
+  - Name: "currency"
+    PropertyKind: "Instance"
+    SwiftName: "currency"
+    Type: "NSString * _Nullable"
+  - Name: "email"
+    PropertyKind: "Instance"
+    SwiftName: "email"
+    Type: "NSString * _Nullable"
+  - Name: "method"
+    PropertyKind: "Instance"
+    SwiftName: "method"
+    Type: "NSString * _Nonnull"
+  - Name: "phoneNumber"
+    PropertyKind: "Instance"
+    SwiftName: "phoneNumber"
+    Type: "NSString * _Nullable"
+  Methods:
+  - Selector: "initWithMethod:amount:currency:phoneNumber:email:"
+    MethodKind: "Instance"
+    SwiftName: "init(method:amount:currency:phoneNumber:email:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "MHSDouble * _Nullable"
+    - Position: 2
+      Type: "NSString * _Nullable"
+    - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyMethod:amount:currency:phoneNumber:email:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(method:amount:currency:phoneNumber:email:)"
+    ResultType: "MHSBNPLEligibilityRequest * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "MHSDouble * _Nullable"
+    - Position: 2
+      Type: "NSString * _Nullable"
+    - Position: 3
+      Type: "NSString * _Nullable"
+    - Position: 4
+      Type: "NSString * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSBNPLEligibilityRequestCompanion"
+  SwiftName: "BNPLEligibilityRequest.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSBNPLEligibilityResponse"
+  SwiftName: "BNPLEligibilityResponse"
+  Properties:
+  - Name: "data"
+    PropertyKind: "Instance"
+    SwiftName: "data"
+    Type: "MHSBNPLEligibility * _Nullable"
+  Methods:
+  - Selector: "initWithData:"
+    MethodKind: "Instance"
+    SwiftName: "init(data:)"
+    Parameters:
+    - Position: 0
+      Type: "MHSBNPLEligibility * _Nullable"
+  - Selector: "doCopyData:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(data:)"
+    ResultType: "MHSBNPLEligibilityResponse * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "MHSBNPLEligibility * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSBNPLEligibilityResponseCompanion"
+  SwiftName: "BNPLEligibilityResponse.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
 - Name: "MHSRenderStrategy"
   SwiftBridge: "RenderStrategy"
   SwiftName: "__RenderStrategy"
@@ -13614,6 +14220,210 @@ Classes:
     ResultType: "NSString * _Nonnull"
 - Name: "MHSDeleteSavedCardRequestCompanion"
   SwiftName: "DeleteSavedCardRequest.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSSupportedCurrenciesData"
+  SwiftName: "SupportedCurrenciesData"
+  Properties:
+  - Name: "currencies"
+    PropertyKind: "Instance"
+    SwiftName: "currencies"
+    Type: "NSArray<MHSCurrency *> * _Nonnull"
+  Methods:
+  - Selector: "initWithCurrencies:"
+    MethodKind: "Instance"
+    SwiftName: "init(currencies:)"
+    Parameters:
+    - Position: 0
+      Type: "NSArray<MHSCurrency *> * _Nonnull"
+  - Selector: "doCopyCurrencies:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(currencies:)"
+    ResultType: "MHSSupportedCurrenciesData * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSArray<MHSCurrency *> * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSSupportedCurrenciesDataCompanion"
+  SwiftName: "SupportedCurrenciesData.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSSupportedCurrenciesResponse"
+  SwiftName: "SupportedCurrenciesResponse"
+  Properties:
+  - Name: "data"
+    PropertyKind: "Instance"
+    SwiftName: "data"
+    Type: "MHSSupportedCurrenciesData * _Nullable"
+  Methods:
+  - Selector: "initWithData:"
+    MethodKind: "Instance"
+    SwiftName: "init(data:)"
+    Parameters:
+    - Position: 0
+      Type: "MHSSupportedCurrenciesData * _Nullable"
+  - Selector: "doCopyData:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(data:)"
+    ResultType: "MHSSupportedCurrenciesResponse * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "MHSSupportedCurrenciesData * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSSupportedCurrenciesResponseCompanion"
+  SwiftName: "SupportedCurrenciesResponse.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSConvertAmountRequest"
+  SwiftName: "ConvertAmountRequest"
+  Properties:
+  - Name: "amount"
+    PropertyKind: "Instance"
+    SwiftName: "amount"
+    Type: "double"
+  - Name: "currency"
+    PropertyKind: "Instance"
+    SwiftName: "currency"
+    Type: "NSString * _Nonnull"
+  - Name: "detectLocalCurrency"
+    PropertyKind: "Instance"
+    SwiftName: "detectLocalCurrency"
+    Type: "BOOL"
+  - Name: "payerIp"
+    PropertyKind: "Instance"
+    SwiftName: "payerIp"
+    Type: "NSString * _Nullable"
+  - Name: "targetCurrencies"
+    PropertyKind: "Instance"
+    SwiftName: "targetCurrencies"
+    Type: "NSArray<NSString *> * _Nonnull"
+  Methods:
+  - Selector: "initWithAmount:currency:targetCurrencies:detectLocalCurrency:payerIp:"
+    MethodKind: "Instance"
+    SwiftName: "init(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:)"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 3
+      Type: "BOOL"
+    - Position: 4
+      Type: "NSString * _Nullable"
+  - Selector: "doCopyAmount:currency:targetCurrencies:detectLocalCurrency:payerIp:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:)"
+    ResultType: "MHSConvertAmountRequest * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 3
+      Type: "BOOL"
+    - Position: 4
+      Type: "NSString * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSConvertAmountRequestCompanion"
+  SwiftName: "ConvertAmountRequest.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSConvertAmountResponseEnvelope"
+  SwiftName: "ConvertAmountResponseEnvelope"
+  Properties:
+  - Name: "data"
+    PropertyKind: "Instance"
+    SwiftName: "data"
+    Type: "MHSConvertAmountResponse * _Nullable"
+  Methods:
+  - Selector: "initWithData:"
+    MethodKind: "Instance"
+    SwiftName: "init(data:)"
+    Parameters:
+    - Position: 0
+      Type: "MHSConvertAmountResponse * _Nullable"
+  - Selector: "doCopyData:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(data:)"
+    ResultType: "MHSConvertAmountResponseEnvelope * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "MHSConvertAmountResponse * _Nullable"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSConvertAmountResponseEnvelopeCompanion"
+  SwiftName: "ConvertAmountResponseEnvelope.Companion"
   Methods:
   - Selector: "serializer"
     MethodKind: "Instance"
@@ -18345,9 +19155,63 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__20__createCardTokenDispatchReceiver:cardIntentId:cardData:suspendHandler:"
+  - Selector: "Skie_Suspend__20__checkBNPLEligibilityDispatchReceiver:intentId:method:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__20__createCardToken(dispatchReceiver:cardIntentId:cardData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__20__checkBNPLEligibility(dispatchReceiver:intentId:method:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<MHSPaymentService> _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__21__checkBNPLEligibilityDispatchReceiver:method:amount:currency:phoneNumber:email:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__21__checkBNPLEligibility(dispatchReceiver:method:amount:currency:phoneNumber:email:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<MHSPaymentService> _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "double"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "NSString * _Nonnull"
+    - Position: 6
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__22__convertAmountDispatchReceiver:amount:currency:targetCurrencies:detectLocalCurrency:payerIp:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__22__convertAmount(dispatchReceiver:amount:currency:targetCurrencies:detectLocalCurrency:payerIp:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<MHSPaymentService> _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 4
+      Type: "BOOL"
+    - Position: 5
+      Type: "NSString * _Nullable"
+    - Position: 6
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__23__createCardTokenDispatchReceiver:cardIntentId:cardData:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__23__createCardToken(dispatchReceiver:cardIntentId:cardData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18359,9 +19223,9 @@ Classes:
       Type: "MHSVaultData * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__21__deleteSavedCardDispatchReceiver:cardTokenId:secret:suspendHandler:"
+  - Selector: "Skie_Suspend__24__deleteSavedCardDispatchReceiver:cardTokenId:secret:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__21__deleteSavedCard(dispatchReceiver:cardTokenId:secret:suspendHandler:)"
+    SwiftName: "Skie_Suspend__24__deleteSavedCard(dispatchReceiver:cardTokenId:secret:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18373,9 +19237,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__22__generateAccessTokenDispatchReceiver:publicKey:suspendHandler:"
+  - Selector: "Skie_Suspend__25__generateAccessTokenDispatchReceiver:publicKey:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__22__generateAccessToken(dispatchReceiver:publicKey:suspendHandler:)"
+    SwiftName: "Skie_Suspend__25__generateAccessToken(dispatchReceiver:publicKey:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18385,9 +19249,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__23__getApplePayBinLookupDispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:"
+  - Selector: "Skie_Suspend__26__getApplePayBinLookupDispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__23__getApplePayBinLookup(dispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__26__getApplePayBinLookup(dispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18403,9 +19267,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__24__getCardBinLookupDispatchReceiver:cardData:suspendHandler:"
+  - Selector: "Skie_Suspend__27__getCardBinLookupDispatchReceiver:cardData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__24__getCardBinLookup(dispatchReceiver:cardData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__27__getCardBinLookup(dispatchReceiver:cardData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18415,9 +19279,9 @@ Classes:
       Type: "MHSVaultData * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__25__getCardInformationDispatchReceiver:cardIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__28__getCardInformationDispatchReceiver:cardIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__25__getCardInformation(dispatchReceiver:cardIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__28__getCardInformation(dispatchReceiver:cardIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18427,9 +19291,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__26__getInstallmentPlansDispatchReceiver:amount:currency:first6Digits:suspendHandler:"
+  - Selector: "Skie_Suspend__29__getInstallmentPlansDispatchReceiver:amount:currency:first6Digits:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__26__getInstallmentPlans(dispatchReceiver:amount:currency:first6Digits:suspendHandler:)"
+    SwiftName: "Skie_Suspend__29__getInstallmentPlans(dispatchReceiver:amount:currency:first6Digits:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18443,9 +19307,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__27__getMethodsDispatchReceiver:publicKey:currency:amount:customer:flowId:operation:customFields:suspendHandler:"
+  - Selector: "Skie_Suspend__30__getMethodsDispatchReceiver:publicKey:currency:amount:customer:flowId:operation:customFields:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__27__getMethods(dispatchReceiver:publicKey:currency:amount:customer:flowId:operation:customFields:suspendHandler:)"
+    SwiftName: "Skie_Suspend__30__getMethods(dispatchReceiver:publicKey:currency:amount:customer:flowId:operation:customFields:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18467,9 +19331,9 @@ Classes:
       Type: "NSDictionary<NSString *, MHSCustomFieldValue *> * _Nullable"
     - Position: 8
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__28__getPaymentInformationDispatchReceiver:paymentIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__31__getPaymentInformationDispatchReceiver:paymentIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__28__getPaymentInformation(dispatchReceiver:paymentIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__31__getPaymentInformation(dispatchReceiver:paymentIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18479,9 +19343,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__29__getPayoutInformationDispatchReceiver:payoutIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__32__getPayoutInformationDispatchReceiver:payoutIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__29__getPayoutInformation(dispatchReceiver:payoutIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__32__getPayoutInformation(dispatchReceiver:payoutIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18491,9 +19355,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__30__getSubscriptionPlanGroupsDispatchReceiver:limit:offset:currency:suspendHandler:"
+  - Selector: "Skie_Suspend__33__getSubscriptionPlanGroupsDispatchReceiver:limit:offset:currency:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__30__getSubscriptionPlanGroups(dispatchReceiver:limit:offset:currency:suspendHandler:)"
+    SwiftName: "Skie_Suspend__33__getSubscriptionPlanGroups(dispatchReceiver:limit:offset:currency:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18507,9 +19371,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__31__getSubscriptionPlansDispatchReceiver:planGroupId:customerId:suspendHandler:"
+  - Selector: "Skie_Suspend__34__getSubscriptionPlansDispatchReceiver:planGroupId:customerId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__31__getSubscriptionPlans(dispatchReceiver:planGroupId:customerId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__34__getSubscriptionPlans(dispatchReceiver:planGroupId:customerId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18521,9 +19385,19 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__32__resetPaymentSelectedMethodDispatchReceiver:paymentIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__35__getSupportedCurrenciesDispatchReceiver:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__32__resetPaymentSelectedMethod(dispatchReceiver:paymentIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__35__getSupportedCurrencies(dispatchReceiver:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "id<MHSPaymentService> _Nonnull"
+    - Position: 1
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__36__resetPaymentSelectedMethodDispatchReceiver:paymentIntentId:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__36__resetPaymentSelectedMethod(dispatchReceiver:paymentIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18533,9 +19407,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__33__resetPayoutSelectedMethodDispatchReceiver:payoutIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__37__resetPayoutSelectedMethodDispatchReceiver:payoutIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__33__resetPayoutSelectedMethod(dispatchReceiver:payoutIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__37__resetPayoutSelectedMethod(dispatchReceiver:payoutIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18545,9 +19419,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__34__selectInstallmentPlanDispatchReceiver:intentId:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__38__selectInstallmentPlanDispatchReceiver:intentId:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__34__selectInstallmentPlan(dispatchReceiver:intentId:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__38__selectInstallmentPlan(dispatchReceiver:intentId:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18559,9 +19433,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__35__selectSubscriptionPlanDispatchReceiver:planGroupId:customerId:planId:suspendHandler:"
+  - Selector: "Skie_Suspend__39__selectSubscriptionPlanDispatchReceiver:planGroupId:customerId:planId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__35__selectSubscriptionPlan(dispatchReceiver:planGroupId:customerId:planId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__39__selectSubscriptionPlan(dispatchReceiver:planGroupId:customerId:planId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18575,9 +19449,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__36__sendSdkLogsDispatchReceiver:logs:suspendHandler:"
+  - Selector: "Skie_Suspend__40__sendSdkLogsDispatchReceiver:logs:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__36__sendSdkLogs(dispatchReceiver:logs:suspendHandler:)"
+    SwiftName: "Skie_Suspend__40__sendSdkLogs(dispatchReceiver:logs:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18587,9 +19461,9 @@ Classes:
       Type: "NSArray<MHSLogRecord *> * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__37__submitCardCVVDispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__41__submitCardCVVDispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__37__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__41__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18603,9 +19477,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__38__submitFormDispatchReceiver:intentId:currentSelectedMethod:cardFields:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__42__submitFormDispatchReceiver:intentId:currentSelectedMethod:cardFields:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__38__submitForm(dispatchReceiver:intentId:currentSelectedMethod:cardFields:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__42__submitForm(dispatchReceiver:intentId:currentSelectedMethod:cardFields:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18629,9 +19503,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 9
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__39__submitReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
+  - Selector: "Skie_Suspend__43__submitReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__39__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__43__submitReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18647,9 +19521,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__40__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__44__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__40__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__44__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18663,9 +19537,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__41__updateDiscountDispatchReceiver:intentId:discount:suspendHandler:"
+  - Selector: "Skie_Suspend__45__updateDiscountDispatchReceiver:intentId:discount:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__41__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)"
+    SwiftName: "Skie_Suspend__45__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18677,9 +19551,9 @@ Classes:
       Type: "MHSDiscountItem * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__42__updateFeesDispatchReceiver:intentId:fees:suspendHandler:"
+  - Selector: "Skie_Suspend__46__updateFeesDispatchReceiver:intentId:fees:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__42__updateFees(dispatchReceiver:intentId:fees:suspendHandler:)"
+    SwiftName: "Skie_Suspend__46__updateFees(dispatchReceiver:intentId:fees:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18691,9 +19565,9 @@ Classes:
       Type: "NSArray<MHSFeeItem *> * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__43__useBankAccountTokenDispatchReceiver:paymentIntentId:bankAccountTokenId:suspendHandler:"
+  - Selector: "Skie_Suspend__47__useBankAccountTokenDispatchReceiver:paymentIntentId:bankAccountTokenId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__43__useBankAccountToken(dispatchReceiver:paymentIntentId:bankAccountTokenId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__47__useBankAccountToken(dispatchReceiver:paymentIntentId:bankAccountTokenId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18705,9 +19579,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__44__usePaymentMethodDispatchReceiver:intentId:methodName:useWalletBalance:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__48__usePaymentMethodDispatchReceiver:intentId:methodName:useWalletBalance:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__44__usePaymentMethod(dispatchReceiver:intentId:methodName:useWalletBalance:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__48__usePaymentMethod(dispatchReceiver:intentId:methodName:useWalletBalance:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18723,9 +19597,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__45__usePayoutMethodDispatchReceiver:intentId:methodName:suspendHandler:"
+  - Selector: "Skie_Suspend__49__usePayoutMethodDispatchReceiver:intentId:methodName:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__45__usePayoutMethod(dispatchReceiver:intentId:methodName:suspendHandler:)"
+    SwiftName: "Skie_Suspend__49__usePayoutMethod(dispatchReceiver:intentId:methodName:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18737,9 +19611,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__46__useSavedCardDispatchReceiver:paymentIntentId:cardTokenId:cvv:useWalletBalance:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__50__useSavedCardDispatchReceiver:paymentIntentId:cardTokenId:cvv:useWalletBalance:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__46__useSavedCard(dispatchReceiver:paymentIntentId:cardTokenId:cvv:useWalletBalance:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__50__useSavedCard(dispatchReceiver:paymentIntentId:cardTokenId:cvv:useWalletBalance:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18757,9 +19631,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 6
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__47__useSelfWalletDispatchReceiver:paymentIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__51__useSelfWalletDispatchReceiver:paymentIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__47__useSelfWallet(dispatchReceiver:paymentIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__51__useSelfWallet(dispatchReceiver:paymentIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18769,9 +19643,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__48__areEnabledDispatchReceiver:flags:suspendHandler:"
+  - Selector: "Skie_Suspend__52__areEnabledDispatchReceiver:flags:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__48__areEnabled(dispatchReceiver:flags:suspendHandler:)"
+    SwiftName: "Skie_Suspend__52__areEnabled(dispatchReceiver:flags:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18781,9 +19655,9 @@ Classes:
       Type: "NSArray<MHSFeatureFlag *> * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__49__isEnabledDispatchReceiver:flag:suspendHandler:"
+  - Selector: "Skie_Suspend__53__isEnabledDispatchReceiver:flag:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__49__isEnabled(dispatchReceiver:flag:suspendHandler:)"
+    SwiftName: "Skie_Suspend__53__isEnabled(dispatchReceiver:flag:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18793,9 +19667,9 @@ Classes:
       Type: "MHSFeatureFlag * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__50__getFeatureFlagDispatchReceiver:featureName:suspendHandler:"
+  - Selector: "Skie_Suspend__54__getFeatureFlagDispatchReceiver:featureName:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__50__getFeatureFlag(dispatchReceiver:featureName:suspendHandler:)"
+    SwiftName: "Skie_Suspend__54__getFeatureFlag(dispatchReceiver:featureName:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18805,9 +19679,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__51__getFeatureFlagsDispatchReceiver:featureNames:suspendHandler:"
+  - Selector: "Skie_Suspend__55__getFeatureFlagsDispatchReceiver:featureNames:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__51__getFeatureFlags(dispatchReceiver:featureNames:suspendHandler:)"
+    SwiftName: "Skie_Suspend__55__getFeatureFlags(dispatchReceiver:featureNames:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18817,9 +19691,9 @@ Classes:
       Type: "NSArray<NSString *> * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__52__deleteSavedCardDispatchReceiver:cardTokenId:intentSecret:suspendHandler:"
+  - Selector: "Skie_Suspend__56__checkBNPLEligibilityDispatchReceiver:intentId:method:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__52__deleteSavedCard(dispatchReceiver:cardTokenId:intentSecret:suspendHandler:)"
+    SwiftName: "Skie_Suspend__56__checkBNPLEligibility(dispatchReceiver:intentId:method:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18831,9 +19705,63 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__53__getApplePayBinLookupDispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:"
+  - Selector: "Skie_Suspend__57__checkBNPLEligibilityDispatchReceiver:method:amount:currency:phoneNumber:email:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__53__getApplePayBinLookup(dispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__57__checkBNPLEligibility(dispatchReceiver:method:amount:currency:phoneNumber:email:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "MHSPaymentUseCase * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "double"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "NSString * _Nonnull"
+    - Position: 6
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__58__convertAmountDispatchReceiver:amount:currency:targetCurrencies:detectLocalCurrency:payerIp:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__58__convertAmount(dispatchReceiver:amount:currency:targetCurrencies:detectLocalCurrency:payerIp:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "MHSPaymentUseCase * _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 4
+      Type: "BOOL"
+    - Position: 5
+      Type: "NSString * _Nullable"
+    - Position: 6
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__59__deleteSavedCardDispatchReceiver:cardTokenId:intentSecret:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__59__deleteSavedCard(dispatchReceiver:cardTokenId:intentSecret:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "MHSPaymentUseCase * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__60__getApplePayBinLookupDispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__60__getApplePayBinLookup(dispatchReceiver:receipt:receiptBillingData:methodID:flowId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18849,9 +19777,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__54__getCardInformationDispatchReceiver:cardIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__61__getCardInformationDispatchReceiver:cardIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__54__getCardInformation(dispatchReceiver:cardIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__61__getCardInformation(dispatchReceiver:cardIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18861,9 +19789,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__55__getInstallmentPlansDispatchReceiver:amount:currency:first6Digits:suspendHandler:"
+  - Selector: "Skie_Suspend__62__getInstallmentPlansDispatchReceiver:amount:currency:first6Digits:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__55__getInstallmentPlans(dispatchReceiver:amount:currency:first6Digits:suspendHandler:)"
+    SwiftName: "Skie_Suspend__62__getInstallmentPlans(dispatchReceiver:amount:currency:first6Digits:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18877,9 +19805,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__56__getMethodsDispatchReceiver:paymentIntentId:type:suspendHandler:"
+  - Selector: "Skie_Suspend__63__getMethodsDispatchReceiver:paymentIntentId:type:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__56__getMethods(dispatchReceiver:paymentIntentId:type:suspendHandler:)"
+    SwiftName: "Skie_Suspend__63__getMethods(dispatchReceiver:paymentIntentId:type:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18891,9 +19819,9 @@ Classes:
       Type: "MHSType * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__57__getMethodsDispatchReceiver:currency:amount:customer:flowId:operation:customFields:suspendHandler:"
+  - Selector: "Skie_Suspend__64__getMethodsDispatchReceiver:currency:amount:customer:flowId:operation:customFields:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__57__getMethods(dispatchReceiver:currency:amount:customer:flowId:operation:customFields:suspendHandler:)"
+    SwiftName: "Skie_Suspend__64__getMethods(dispatchReceiver:currency:amount:customer:flowId:operation:customFields:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18913,9 +19841,9 @@ Classes:
       Type: "NSDictionary<NSString *, MHSCustomFieldValue *> * _Nullable"
     - Position: 7
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__58__getPaymentInformationDispatchReceiver:paymentId:suspendHandler:"
+  - Selector: "Skie_Suspend__65__getPaymentInformationDispatchReceiver:paymentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__58__getPaymentInformation(dispatchReceiver:paymentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__65__getPaymentInformation(dispatchReceiver:paymentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18925,9 +19853,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__59__getPayoutInformationDispatchReceiver:payoutId:suspendHandler:"
+  - Selector: "Skie_Suspend__66__getPayoutInformationDispatchReceiver:payoutId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__59__getPayoutInformation(dispatchReceiver:payoutId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__66__getPayoutInformation(dispatchReceiver:payoutId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18937,9 +19865,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__60__getSubscriptionPlanGroupsDispatchReceiver:limit:offset:currency:suspendHandler:"
+  - Selector: "Skie_Suspend__67__getSubscriptionPlanGroupsDispatchReceiver:limit:offset:currency:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__60__getSubscriptionPlanGroups(dispatchReceiver:limit:offset:currency:suspendHandler:)"
+    SwiftName: "Skie_Suspend__67__getSubscriptionPlanGroups(dispatchReceiver:limit:offset:currency:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18953,9 +19881,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__61__getSubscriptionPlansDispatchReceiver:planGroupId:customerId:suspendHandler:"
+  - Selector: "Skie_Suspend__68__getSubscriptionPlansDispatchReceiver:planGroupId:customerId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__61__getSubscriptionPlans(dispatchReceiver:planGroupId:customerId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__68__getSubscriptionPlans(dispatchReceiver:planGroupId:customerId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18967,9 +19895,19 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__62__proceedWithPaymentMethodDispatchReceiver:intentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__69__getSupportedCurrenciesDispatchReceiver:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__62__proceedWithPaymentMethod(dispatchReceiver:intentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__69__getSupportedCurrencies(dispatchReceiver:suspendHandler:)"
+    Availability: "nonswift"
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "MHSPaymentUseCase * _Nonnull"
+    - Position: 1
+      Type: "MHSSkie_SuspendHandler * _Nonnull"
+  - Selector: "Skie_Suspend__70__proceedWithPaymentMethodDispatchReceiver:intentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:suspendHandler:"
+    MethodKind: "Class"
+    SwiftName: "Skie_Suspend__70__proceedWithPaymentMethod(dispatchReceiver:intentId:selectedMethodId:methodType:metaData:useWalletBalance:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -18989,9 +19927,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 7
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__63__proceedWithPayoutMethodDispatchReceiver:intentId:selectedMethodId:methodType:metaData:suspendHandler:"
+  - Selector: "Skie_Suspend__71__proceedWithPayoutMethodDispatchReceiver:intentId:selectedMethodId:methodType:metaData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__63__proceedWithPayoutMethod(dispatchReceiver:intentId:selectedMethodId:methodType:metaData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__71__proceedWithPayoutMethod(dispatchReceiver:intentId:selectedMethodId:methodType:metaData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19007,9 +19945,9 @@ Classes:
       Type: "MHSMethodMetaData * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__64__resetPaymentSelectedMethodDispatchReceiver:intentId:suspendHandler:"
+  - Selector: "Skie_Suspend__72__resetPaymentSelectedMethodDispatchReceiver:intentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__64__resetPaymentSelectedMethod(dispatchReceiver:intentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__72__resetPaymentSelectedMethod(dispatchReceiver:intentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19019,9 +19957,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__65__resetPayoutSelectedMethodDispatchReceiver:intentId:suspendHandler:"
+  - Selector: "Skie_Suspend__73__resetPayoutSelectedMethodDispatchReceiver:intentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__65__resetPayoutSelectedMethod(dispatchReceiver:intentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__73__resetPayoutSelectedMethod(dispatchReceiver:intentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19031,9 +19969,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__66__selectInstallmentPlanDispatchReceiver:intentId:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__74__selectInstallmentPlanDispatchReceiver:intentId:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__66__selectInstallmentPlan(dispatchReceiver:intentId:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__74__selectInstallmentPlan(dispatchReceiver:intentId:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19045,9 +19983,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__67__selectSubscriptionPlanDispatchReceiver:planGroupId:customerId:planId:suspendHandler:"
+  - Selector: "Skie_Suspend__75__selectSubscriptionPlanDispatchReceiver:planGroupId:customerId:planId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__67__selectSubscriptionPlan(dispatchReceiver:planGroupId:customerId:planId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__75__selectSubscriptionPlan(dispatchReceiver:planGroupId:customerId:planId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19061,9 +19999,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__68__submitCardCVVDispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__76__submitCardCVVDispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__68__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__76__submitCardCVV(dispatchReceiver:intentId:cvv:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19077,9 +20015,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__69__submitFormDispatchReceiver:paymentIntentId:method:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__77__submitFormDispatchReceiver:paymentIntentId:method:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__69__submitForm(dispatchReceiver:paymentIntentId:method:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__77__submitForm(dispatchReceiver:paymentIntentId:method:billingFields:shippingFields:vaultData:saveCard:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19101,9 +20039,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 8
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__70__submitPaymentReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
+  - Selector: "Skie_Suspend__78__submitPaymentReceiptDispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__70__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__78__submitPaymentReceipt(dispatchReceiver:paymentIntentId:receipt:receiptBillingData:methodId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19119,9 +20057,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__71__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
+  - Selector: "Skie_Suspend__79__tokenizeReceiptDispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__71__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)"
+    SwiftName: "Skie_Suspend__79__tokenizeReceipt(dispatchReceiver:receipt:methodId:cardTokenIntentId:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19135,9 +20073,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 4
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__72__updateDiscountDispatchReceiver:intentId:discount:suspendHandler:"
+  - Selector: "Skie_Suspend__80__updateDiscountDispatchReceiver:intentId:discount:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__72__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)"
+    SwiftName: "Skie_Suspend__80__updateDiscount(dispatchReceiver:intentId:discount:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19149,9 +20087,9 @@ Classes:
       Type: "MHSDiscountItem * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__73__updateFeesDispatchReceiver:intentId:fees:suspendHandler:"
+  - Selector: "Skie_Suspend__81__updateFeesDispatchReceiver:intentId:fees:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__73__updateFees(dispatchReceiver:intentId:fees:suspendHandler:)"
+    SwiftName: "Skie_Suspend__81__updateFees(dispatchReceiver:intentId:fees:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19163,9 +20101,9 @@ Classes:
       Type: "NSArray<MHSFeeItem *> * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__74__binLookupDispatchReceiver:cardData:suspendHandler:"
+  - Selector: "Skie_Suspend__82__binLookupDispatchReceiver:cardData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__74__binLookup(dispatchReceiver:cardData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__82__binLookup(dispatchReceiver:cardData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19175,9 +20113,9 @@ Classes:
       Type: "MHSVaultData * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__75__binLookupDispatchReceiver:suspendHandler:"
+  - Selector: "Skie_Suspend__83__binLookupDispatchReceiver:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__75__binLookup(dispatchReceiver:suspendHandler:)"
+    SwiftName: "Skie_Suspend__83__binLookup(dispatchReceiver:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19185,9 +20123,9 @@ Classes:
       Type: "MHSCardCollector * _Nonnull"
     - Position: 1
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__76__collectDispatchReceiver:token:suspendHandler:"
+  - Selector: "Skie_Suspend__84__collectDispatchReceiver:token:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__76__collect(dispatchReceiver:token:suspendHandler:)"
+    SwiftName: "Skie_Suspend__84__collect(dispatchReceiver:token:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19197,9 +20135,9 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__77__createCardTokenDispatchReceiver:cardIntentId:cardData:suspendHandler:"
+  - Selector: "Skie_Suspend__85__createCardTokenDispatchReceiver:cardIntentId:cardData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__77__createCardToken(dispatchReceiver:cardIntentId:cardData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__85__createCardToken(dispatchReceiver:cardIntentId:cardData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19211,9 +20149,9 @@ Classes:
       Type: "MHSVaultData * _Nonnull"
     - Position: 3
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__78__payDispatchReceiver:intentId:cardData:saveCard:billingFields:shippingFields:installmentPlanData:suspendHandler:"
+  - Selector: "Skie_Suspend__86__payDispatchReceiver:intentId:cardData:saveCard:billingFields:shippingFields:installmentPlanData:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__78__pay(dispatchReceiver:intentId:cardData:saveCard:billingFields:shippingFields:installmentPlanData:suspendHandler:)"
+    SwiftName: "Skie_Suspend__86__pay(dispatchReceiver:intentId:cardData:saveCard:billingFields:shippingFields:installmentPlanData:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19233,9 +20171,9 @@ Classes:
       Type: "MHSInstallmentPlanData * _Nullable"
     - Position: 7
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__79__getDemoIntentsDispatchReceiver:accessToken:suspendHandler:"
+  - Selector: "Skie_Suspend__87__getDemoIntentsDispatchReceiver:accessToken:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__79__getDemoIntents(dispatchReceiver:accessToken:suspendHandler:)"
+    SwiftName: "Skie_Suspend__87__getDemoIntents(dispatchReceiver:accessToken:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19245,9 +20183,9 @@ Classes:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__80__sendDispatchReceiver:logs:suspendHandler:"
+  - Selector: "Skie_Suspend__88__sendDispatchReceiver:logs:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__80__send(dispatchReceiver:logs:suspendHandler:)"
+    SwiftName: "Skie_Suspend__88__send(dispatchReceiver:logs:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19257,9 +20195,9 @@ Classes:
       Type: "NSArray<MHSLogRecord *> * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__81__deliverDispatchReceiver:logs:suspendHandler:"
+  - Selector: "Skie_Suspend__89__deliverDispatchReceiver:logs:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__81__deliver(dispatchReceiver:logs:suspendHandler:)"
+    SwiftName: "Skie_Suspend__89__deliver(dispatchReceiver:logs:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19269,9 +20207,9 @@ Classes:
       Type: "NSArray<MHSLogRecord *> * _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__82__invokeDispatchReceiver:p1:suspendHandler:"
+  - Selector: "Skie_Suspend__90__invokeDispatchReceiver:p1:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__82__invoke(dispatchReceiver:p1:suspendHandler:)"
+    SwiftName: "Skie_Suspend__90__invoke(dispatchReceiver:p1:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19281,9 +20219,9 @@ Classes:
       Type: "id _Nullable"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__83__upgradeDispatchReceiver:input:output:engineContext:userContext:suspendHandler:"
+  - Selector: "Skie_Suspend__91__upgradeDispatchReceiver:input:output:engineContext:userContext:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__83__upgrade(dispatchReceiver:input:output:engineContext:userContext:suspendHandler:)"
+    SwiftName: "Skie_Suspend__91__upgrade(dispatchReceiver:input:output:engineContext:userContext:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19299,9 +20237,9 @@ Classes:
       Type: "id<MHSKotlinCoroutineContext> _Nonnull"
     - Position: 5
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__84__flushDispatchReceiver:suspendHandler:"
+  - Selector: "Skie_Suspend__92__flushDispatchReceiver:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__84__flush(dispatchReceiver:suspendHandler:)"
+    SwiftName: "Skie_Suspend__92__flush(dispatchReceiver:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19309,9 +20247,9 @@ Classes:
       Type: "id<MHSKtor_ioByteWriteChannel> _Nonnull"
     - Position: 1
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__85__flushAndCloseDispatchReceiver:suspendHandler:"
+  - Selector: "Skie_Suspend__93__flushAndCloseDispatchReceiver:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__85__flushAndClose(dispatchReceiver:suspendHandler:)"
+    SwiftName: "Skie_Suspend__93__flushAndClose(dispatchReceiver:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19319,9 +20257,9 @@ Classes:
       Type: "id<MHSKtor_ioByteWriteChannel> _Nonnull"
     - Position: 1
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__86__writeToDispatchReceiver:channel:suspendHandler:"
+  - Selector: "Skie_Suspend__94__writeToDispatchReceiver:channel:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__86__writeTo(dispatchReceiver:channel:suspendHandler:)"
+    SwiftName: "Skie_Suspend__94__writeTo(dispatchReceiver:channel:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19331,9 +20269,9 @@ Classes:
       Type: "id<MHSKtor_ioByteWriteChannel> _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__87__handleNetworkExceptionExtensionReceiver:request:suspendHandler:"
+  - Selector: "Skie_Suspend__95__handleNetworkExceptionExtensionReceiver:request:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__87__handleNetworkException(extensionReceiver:request:suspendHandler:)"
+    SwiftName: "Skie_Suspend__95__handleNetworkException(extensionReceiver:request:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -19343,9 +20281,9 @@ Classes:
       Type: "id<MHSKtor_client_coreHttpRequest> _Nonnull"
     - Position: 2
       Type: "MHSSkie_SuspendHandler * _Nonnull"
-  - Selector: "Skie_Suspend__88__handleResponseValidationExtensionReceiver:response:suspendHandler:"
+  - Selector: "Skie_Suspend__96__handleResponseValidationExtensionReceiver:response:suspendHandler:"
     MethodKind: "Class"
-    SwiftName: "Skie_Suspend__88__handleResponseValidation(extensionReceiver:response:suspendHandler:)"
+    SwiftName: "Skie_Suspend__96__handleResponseValidation(extensionReceiver:response:suspendHandler:)"
     Availability: "nonswift"
     ResultType: "void"
     Parameters:
@@ -20013,6 +20951,54 @@ Protocols:
 - Name: "MHSPaymentService"
   SwiftName: "PaymentService"
   Methods:
+  - Selector: "checkBNPLEligibilityIntentId:method:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__checkBNPLEligibility(intentId:method:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "void (^ _Nonnull)(MHSBNPLEligibility * _Nullable, NSError * _Nullable)"
+  - Selector: "checkBNPLEligibilityMethod:amount:currency:phoneNumber:email:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__checkBNPLEligibility(method:amount:currency:phoneNumber:email:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+    - Position: 1
+      Type: "double"
+    - Position: 2
+      Type: "NSString * _Nonnull"
+    - Position: 3
+      Type: "NSString * _Nonnull"
+    - Position: 4
+      Type: "NSString * _Nonnull"
+    - Position: 5
+      Type: "void (^ _Nonnull)(MHSBNPLEligibility * _Nullable, NSError * _Nullable)"
+  - Selector: "convertAmountAmount:currency:targetCurrencies:detectLocalCurrency:payerIp:completionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__convertAmount(amount:currency:targetCurrencies:detectLocalCurrency:payerIp:completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "double"
+    - Position: 1
+      Type: "NSString * _Nonnull"
+    - Position: 2
+      Type: "NSArray<NSString *> * _Nonnull"
+    - Position: 3
+      Type: "BOOL"
+    - Position: 4
+      Type: "NSString * _Nullable"
+    - Position: 5
+      Type: "void (^ _Nonnull)(MHSConvertAmountResponse * _Nullable, NSError * _Nullable)"
   - Selector: "createCardTokenCardIntentId:cardData:completionHandler:"
     MethodKind: "Instance"
     SwiftName: "__createCardToken(cardIntentId:cardData:completionHandler:)"
@@ -20165,6 +21151,14 @@ Protocols:
       Type: "NSString * _Nonnull"
     - Position: 2
       Type: "void (^ _Nonnull)(NSArray<MHSSubscriptionPlan *> * _Nullable, NSError * _Nullable)"
+  - Selector: "getSupportedCurrenciesWithCompletionHandler:"
+    MethodKind: "Instance"
+    SwiftName: "__getSupportedCurrencies(completionHandler:)"
+    SwiftPrivate: true
+    ResultType: "void"
+    Parameters:
+    - Position: 0
+      Type: "void (^ _Nonnull)(NSArray<MHSCurrency *> * _Nullable, NSError * _Nullable)"
   - Selector: "resetPaymentSelectedMethodPaymentIntentId:completionHandler:"
     MethodKind: "Instance"
     SwiftName: "__resetPaymentSelectedMethod(paymentIntentId:completionHandler:)"

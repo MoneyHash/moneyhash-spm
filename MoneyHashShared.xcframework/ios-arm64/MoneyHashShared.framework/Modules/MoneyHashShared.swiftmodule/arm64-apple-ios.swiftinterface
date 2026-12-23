@@ -462,6 +462,12 @@ extension MoneyHashShared.SandboxService {
 }
 extension MoneyHashShared.PaymentService {
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func checkBNPLEligibility(intentId: Swift.String, method: Swift.String) async throws -> MoneyHashShared.BNPLEligibility
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func checkBNPLEligibility(method: Swift.String, amount: Swift.Double, currency: Swift.String, phoneNumber: Swift.String, email: Swift.String) async throws -> MoneyHashShared.BNPLEligibility
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func convertAmount(amount: Swift.Double, currency: Swift.String, targetCurrencies: [Swift.String], detectLocalCurrency: Swift.Bool, payerIp: Swift.String?) async throws -> MoneyHashShared.ConvertAmountResponse
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func createCardToken(cardIntentId: Swift.String, cardData: MoneyHashShared.VaultData) async throws -> MoneyHashShared.CardDetails
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func deleteSavedCard(cardTokenId: Swift.String, secret: Swift.String) async throws -> MoneyHashShared.StatusResponse
@@ -485,6 +491,8 @@ extension MoneyHashShared.PaymentService {
   public func getSubscriptionPlanGroups(limit: MoneyHashShared.KotlinInt?, offset: MoneyHashShared.KotlinInt?, currency: Swift.String?) async throws -> MoneyHashShared.SubscriptionPlanGroupsResponse
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func getSubscriptionPlans(planGroupId: Swift.String, customerId: Swift.String) async throws -> [MoneyHashShared.SubscriptionPlan]
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func getSupportedCurrencies() async throws -> [MoneyHashShared.Currency]
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func resetPaymentSelectedMethod(paymentIntentId: Swift.String) async throws -> MoneyHashShared.PaymentIntentData
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
@@ -532,6 +540,12 @@ extension MoneyHashShared.FeatureFlagService {
 }
 extension MoneyHashShared.PaymentUseCase {
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func checkBNPLEligibility(intentId: Swift.String, method: Swift.String) async throws -> MoneyHashShared.BNPLEligibility
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func checkBNPLEligibility(method: Swift.String, amount: Swift.Double, currency: Swift.String, phoneNumber: Swift.String, email: Swift.String) async throws -> MoneyHashShared.BNPLEligibility
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func convertAmount(amount: Swift.Double, currency: Swift.String, targetCurrencies: [Swift.String], detectLocalCurrency: Swift.Bool, payerIp: Swift.String?) async throws -> MoneyHashShared.ConvertAmountResponse
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func deleteSavedCard(cardTokenId: Swift.String, intentSecret: Swift.String) async throws -> MoneyHashShared.StatusResponse
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func getApplePayBinLookup(receipt: Swift.String, receiptBillingData: [Swift.String : Swift.String]?, methodID: Swift.String, flowId: Swift.String?) async throws -> MoneyHashShared.LookupResponse
@@ -551,6 +565,8 @@ extension MoneyHashShared.PaymentUseCase {
   public func getSubscriptionPlanGroups(limit: MoneyHashShared.KotlinInt?, offset: MoneyHashShared.KotlinInt?, currency: Swift.String?) async throws -> MoneyHashShared.SubscriptionPlanGroupsResponse
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func getSubscriptionPlans(planGroupId: Swift.String, customerId: Swift.String) async throws -> [MoneyHashShared.SubscriptionPlan]
+  @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
+  public func getSupportedCurrencies() async throws -> [MoneyHashShared.Currency]
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
   public func proceedWithPaymentMethod(intentId: Swift.String, selectedMethodId: Swift.String, methodType: MoneyHashShared.MethodType, metaData: MoneyHashShared.MethodMetaData?, useWalletBalance: MoneyHashShared.KotlinBoolean?, installmentPlanData: MoneyHashShared.InstallmentPlanData?) async throws -> MoneyHashShared.KotlinPair<MoneyHashShared.IntentMethods, MoneyHashShared.PaymentInformation>
   @available(iOS 13, macOS 10.15, watchOS 6, tvOS 13, *)
@@ -1478,13 +1494,7 @@ extension MoneyHashShared.__FeatureFlag {
 @frozen public enum Environment : Swift.Hashable, Swift.CaseIterable, Swift._ObjectiveCBridgeable {
   case staging
   case production
-  public var baseUrl: Swift.String {
-    get
-  }
   public var debuggable: Swift.Bool {
-    get
-  }
-  public var embedUrl: Swift.String {
     get
   }
   public var name: Swift.String {
@@ -1493,12 +1503,7 @@ extension MoneyHashShared.__FeatureFlag {
   public var ordinal: Swift.Int32 {
     get
   }
-  public var vaultFormImagesUrl: Swift.String {
-    get
-  }
-  public var vaultUrl: Swift.String {
-    get
-  }
+  public func hosts(region: MoneyHashShared.Region?) -> MoneyHashShared.Hosts
   public static func _forceBridgeFromObjectiveC(_ source: MoneyHashShared.__Environment, result: inout MoneyHashShared.Environment?)
   public static func _conditionallyBridgeFromObjectiveC(_ source: MoneyHashShared.__Environment, result: inout MoneyHashShared.Environment?) -> Swift.Bool
   public static func _unconditionallyBridgeFromObjectiveC(_ source: MoneyHashShared.__Environment?) -> MoneyHashShared.Environment
@@ -1519,6 +1524,42 @@ extension MoneyHashShared.Environment {
 }
 extension MoneyHashShared.__Environment {
   public func toSwiftEnum() -> MoneyHashShared.Environment
+}
+@frozen public enum Region : Swift.Hashable, Swift.CaseIterable, Swift._ObjectiveCBridgeable {
+  case sa
+  public var name: Swift.String {
+    get
+  }
+  public var ordinal: Swift.Int32 {
+    get
+  }
+  public var value: Swift.String {
+    get
+  }
+  public static var companion: MoneyHashShared.__Region.Companion {
+    get
+  }
+  public static func _forceBridgeFromObjectiveC(_ source: MoneyHashShared.__Region, result: inout MoneyHashShared.Region?)
+  public static func _conditionallyBridgeFromObjectiveC(_ source: MoneyHashShared.__Region, result: inout MoneyHashShared.Region?) -> Swift.Bool
+  public static func _unconditionallyBridgeFromObjectiveC(_ source: MoneyHashShared.__Region?) -> MoneyHashShared.Region
+  public func _bridgeToObjectiveC() -> MoneyHashShared.__Region
+  public typealias _ObjectiveCType = MoneyHashShared.__Region
+  public typealias Companion = MoneyHashShared.__Region.Companion
+  public static func == (a: MoneyHashShared.Region, b: MoneyHashShared.Region) -> Swift.Bool
+  public typealias AllCases = [MoneyHashShared.Region]
+  nonisolated public static var allCases: [MoneyHashShared.Region] {
+    get
+  }
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+extension MoneyHashShared.Region {
+  public func toKotlinEnum() -> MoneyHashShared.__Region
+}
+extension MoneyHashShared.__Region {
+  public func toSwiftEnum() -> MoneyHashShared.Region
 }
 @frozen public enum InputFieldType : Swift.Hashable, Swift.CaseIterable, Swift._ObjectiveCBridgeable {
   case text
@@ -2370,6 +2411,8 @@ extension MoneyHashShared.FeatureFlag : Swift.Sendable {}
 extension MoneyHashShared.FeatureFlag : Swift.BitwiseCopyable {}
 extension MoneyHashShared.Environment : Swift.Sendable {}
 extension MoneyHashShared.Environment : Swift.BitwiseCopyable {}
+extension MoneyHashShared.Region : Swift.Sendable {}
+extension MoneyHashShared.Region : Swift.BitwiseCopyable {}
 extension MoneyHashShared.InputFieldType : Swift.Sendable {}
 extension MoneyHashShared.InputFieldType : Swift.BitwiseCopyable {}
 extension MoneyHashShared.Type_ : Swift.Sendable {}
