@@ -8329,6 +8329,10 @@ Classes:
 - Name: "MHSLookupData"
   SwiftName: "LookupData"
   Properties:
+  - Name: "allBrands"
+    PropertyKind: "Instance"
+    SwiftName: "allBrands"
+    Type: "NSArray<MHSLookupBrand *> * _Nonnull"
   - Name: "brand"
     PropertyKind: "Instance"
     SwiftName: "brand"
@@ -8353,14 +8357,18 @@ Classes:
     PropertyKind: "Instance"
     SwiftName: "issuerCountryCode"
     Type: "NSString * _Nullable"
+  - Name: "localScheme"
+    PropertyKind: "Instance"
+    SwiftName: "localScheme"
+    Type: "NSString * _Nullable"
   - Name: "product"
     PropertyKind: "Instance"
     SwiftName: "product"
     Type: "NSString * _Nullable"
   Methods:
-  - Selector: "initWithBrand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:"
+  - Selector: "initWithBrand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:localScheme:allBrands:"
     MethodKind: "Instance"
-    SwiftName: "init(brand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:)"
+    SwiftName: "init(brand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:localScheme:allBrands:)"
     Parameters:
     - Position: 0
       Type: "NSString * _Nullable"
@@ -8376,9 +8384,13 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 6
       Type: "NSString * _Nullable"
-  - Selector: "doCopyBrand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:"
+    - Position: 7
+      Type: "NSString * _Nullable"
+    - Position: 8
+      Type: "NSArray<MHSLookupBrand *> * _Nonnull"
+  - Selector: "doCopyBrand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:localScheme:allBrands:"
     MethodKind: "Instance"
-    SwiftName: "doCopy(brand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:)"
+    SwiftName: "doCopy(brand:cardType:firstSixDigits:issuer:issuerCountry:issuerCountryCode:product:localScheme:allBrands:)"
     ResultType: "MHSLookupData * _Nonnull"
     Parameters:
     - Position: 0
@@ -8395,6 +8407,10 @@ Classes:
       Type: "NSString * _Nullable"
     - Position: 6
       Type: "NSString * _Nullable"
+    - Position: 7
+      Type: "NSString * _Nullable"
+    - Position: 8
+      Type: "NSArray<MHSLookupBrand *> * _Nonnull"
   - Selector: "isEqual:"
     MethodKind: "Instance"
     SwiftName: "isEqual(_:)"
@@ -8412,6 +8428,49 @@ Classes:
     ResultType: "NSString * _Nonnull"
 - Name: "MHSLookupDataCompanion"
   SwiftName: "LookupData.Companion"
+  Methods:
+  - Selector: "serializer"
+    MethodKind: "Instance"
+    SwiftName: "serializer()"
+    ResultType: "id<MHSKotlinx_serialization_coreKSerializer> _Nonnull"
+- Name: "MHSLookupBrand"
+  SwiftName: "LookupBrand"
+  Properties:
+  - Name: "brand"
+    PropertyKind: "Instance"
+    SwiftName: "brand"
+    Type: "NSString * _Nonnull"
+  Methods:
+  - Selector: "initWithBrand:"
+    MethodKind: "Instance"
+    SwiftName: "init(brand:)"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "doCopyBrand:"
+    MethodKind: "Instance"
+    SwiftName: "doCopy(brand:)"
+    ResultType: "MHSLookupBrand * _Nonnull"
+    Parameters:
+    - Position: 0
+      Type: "NSString * _Nonnull"
+  - Selector: "isEqual:"
+    MethodKind: "Instance"
+    SwiftName: "isEqual(_:)"
+    ResultType: "BOOL"
+    Parameters:
+    - Position: 0
+      Type: "id _Nullable"
+  - Selector: "hash"
+    MethodKind: "Instance"
+    SwiftName: "hash()"
+    ResultType: "NSUInteger"
+  - Selector: "description"
+    MethodKind: "Instance"
+    SwiftName: "description()"
+    ResultType: "NSString * _Nonnull"
+- Name: "MHSLookupBrandCompanion"
+  SwiftName: "LookupBrand.Companion"
   Methods:
   - Selector: "serializer"
     MethodKind: "Instance"
